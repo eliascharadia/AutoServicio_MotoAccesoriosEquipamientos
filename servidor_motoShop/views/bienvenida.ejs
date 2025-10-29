@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %></title>
+
+    <style>
+        @import url("../stylesheets/bienvenidaEstilos.css");
+    </style>
+
+    <script src="../javascripts/bienvenida.js"></script>
+
+</head>
+<body>
+    <body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="logo-contenedor">
+            <div class="logo">MA</div>
+            <div class="app-nombre">Mi Aplicación</div>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Inicio</a>
+            <a href="#">Productos</a>
+            <a href="#">Contacto</a>
+        </div>
+    </nav>
+    
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+        <div class="card-bienvenida">
+            <h1 class="titulo-bienvenida">¡Bienvenido!</h1>
+            <p class="subtitulo-bienvenida">Ingresa tu nombre para continuar y explorar nuestros productos</p>
+            
+            <form id="bienvenida-form">
+                <div class="input-grupo">
+                    <label for="nombre-usuario">Tu nombre</label>
+                    <input type="text" id="nombre-usuario" placeholder="Escribe tu nombre aquí" required>
+                </div>
+                <button type="submit" class="btn" id="btn-continuar">Continuar</button>
+            </form>
+            
+            <div class="estudiantes">
+                Desarrollado por: Lenadro Marecos y Elías Charadía
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Mi Aplicación. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</body>
+</html>

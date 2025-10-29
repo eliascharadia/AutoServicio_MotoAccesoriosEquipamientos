@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel de Productos</title>
+    <style>
+        @import url("../stylesheets/productosEstilos.css");
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom" data-bs-theme="dark">
+        <div class="container"> <a class="navbar-brand d-md-none" href="#"> 
+            <svg class="bi" width="24" height="24" aria-hidden="true">
+                <use xlink:href="#aperture">
+                </use>
+            </svg>Aperture
+            </a> 
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas" aria-label="Toggle navigation"> 
+                    <span class="navbar-toggler-icon"></span> 
+                </button> 
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel"> 
+                    <div class="offcanvas-header"> 
+                        <h5 class="offcanvas-title" id="offcanvasLabel">Aperture</h5> 
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button> 
+                    </div> 
+                    <div class="offcanvas-body"> 
+                        <ul class="navbar-nav flex-grow-1 justify-content-between"> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">MA</a>
+                            </li> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">MotoShop</a>
+                            </li> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="http://localhost:3000/bienvenida">Inicio</a>
+                            </li> <li class="nav-item">
+                                <a class="nav-link" href="#">Productos</a>
+                            </li>  
+                        </ul> 
+                    </div> 
+                </div> 
+            </div> 
+        </nav>
+    <!-- <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom">
+        <ul class="navbar-nav flex-grow-1 justify-content-between">
+            <li class="nav-item">
+                <div class="logo">MA</div>
+                <div class="app-nombre">MotoShop</div>
+            </li>
+            <li>
+                <a class="nav-link" href="http://localhost:3000/bienvenida" aria-label="Aperture">Inicio</a>
+            </li>
+        </ul>
+        <div class="offcanvas-body">
+        </div>
+        <div class="offcanvas-body">
+            <a href="http://localhost:3000/bienvenida">Inicio</a>
+            <a href="#" class="active">Productos</a>
+            <a href="#">Contacto</a>
+        </div>
+    </nav> -->
+    
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+        <h1>Nuestros Productos Destacados</h1>
+
+        <div id="carouselCascos" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <% const cascos = productos.filter(producto => producto.tipo == "casco"); %>
+                <% for (let i = 0; i < cascos.length; i++){ %>
+                <button type="button" data-bs-target="#carouselCascos" data-bs-slide-to="<%= i %>" 
+                        class="<%= i === 0 ? 'active' : '' %>"></button>
+                <% } %>
+            </div>
+
+            <div class="carousel-inner">
+                <% for (let i = 0; i < cascos.length; i++){ 
+                    const casco = cascos[i];
+                %>
+                <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+                    <!-- Imagen con clases para tamaño fijo -->
+                    <img src="<%= casco.path %>" class="d-block w-100 carousel-image-fixed" alt="<%= casco.nombre %>">
+                    <div class="carousel-caption">
+                        <h5><%= casco.nombre %></h5>
+                        <p class="d-none d-md-block"><%= casco.descripcion %></p>
+                        <p class="h5">$<%= casco.precio %></p>
+                        <a class="btn btn-primary btn-sm" href="#">Comprar</a>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+
+            <!-- Controles -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselCascos" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselCascos" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+
+
+
+<!-- 
+        <div class="carrusel-productos">
+
+            
+
+            <div class="contenedor-productos" id="productosScroll2">
+                <% const indumentaria = productos.filter(producto => producto.tipo == "indumentaria"); 
+                for (let i = 0; i < indumentaria.length; i ++){ 
+                    const indu = indumentaria[i];
+                    console.log(indu.path);
+                    %>
+                    <div class="tarjeta-producto"> -->
+                    <!-- Imagen del producto -->
+                        <!-- <img src="<%= indu.path %>" 
+                            alt="<%= indu.nombre %>" 
+                            class="imagen-producto">
+                        
+                        <div class="producto-info"> -->
+                            <!-- Nombre del producto -->
+                            <!-- <h2 class="producto-nombre"><%= indu.nombre %></h2> -->
+                            
+                            <!-- Descripción -->
+                            <!-- <p class="producto-descripcion"><%= indu.descripcion %></p> -->
+                            
+                            <!-- Precio -->
+                            <!-- <div class="producto-precio">Precio: $<%= indu.precio %></div> -->
+                            
+                            <!-- Rating -->
+                            <!-- <div class="producto-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">☆</span>
+                                <span>(4.2)</span>
+                            </div> -->
+                            
+                            <!-- Botón de compra -->
+                            <!-- <button class="boton-compra">Añadir al Carrito</button> -->
+                            
+                            <!-- Info de stock -->
+                            <!-- <div class="informacion-stock">✓ En stock • Envío gratis</div> -->
+                        <!-- </div> -->
+                    <!-- </div>
+                <% } %>
+            </div>
+
+            <button class="nav-boton2 prev">‹</button>
+            <button class="nav-boton2 siguiente">›</button>
+
+        </div> -->
+
+
+        <script>
+            // JavaScript para la navegación con botones
+            document.querySelector('.nav-boton.siguiente').addEventListener('click', function() {
+                document.getElementById('productosScroll').scrollBy({
+                    left: 300,
+                    behavior: 'smooth'
+                });
+            });
+
+
+            document.querySelector('.nav-boton.prev').addEventListener('click', function() {
+                document.getElementById('productosScroll').scrollBy({
+                    left: -300,
+                    behavior: 'smooth'
+                });
+            });
+
+            document.querySelector('.nav-boton2.siguiente').addEventListener('click', function() {
+                document.getElementById('productosScroll2').scrollBy({
+                    left: 300,
+                    behavior: 'smooth'
+                });
+            });
+
+
+            document.querySelector('.nav-boton2.prev').addEventListener('click', function() {
+                document.getElementById('productosScroll2').scrollBy({
+                    left: -300,
+                    behavior: 'smooth'
+                });
+            });
+        </script>
+
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Mi Aplicación. Todos los derechos reservados.</p>
+        <p>Desarrollado por: Ana García, Carlos López y María Rodríguez</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
