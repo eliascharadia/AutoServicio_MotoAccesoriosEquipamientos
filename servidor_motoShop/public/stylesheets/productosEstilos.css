@@ -1,0 +1,46 @@
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.contenido-principal{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgb(94, 118, 141);
+}
+
+#carouselCascos {
+  height: 500px; /* Altura fija */
+  width: 500px;
+  overflow: hidden;
+}
+
+.carousel-inner {
+  height: 100%;
+}
+
+.carousel-item {
+  height: 100%;
+}
+
+/* Imágenes con tamaño fijo y recorte inteligente */
+.carousel-image-fixed {
+  height: 100%;
+  width: 100%;
+  object-fit: cover; /* ¡IMPORTANTE! Recorta y mantiene proporción */
+  object-position: center; /* Enfoca el centro de la imagen */
+  padding-bottom: 20px;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #carouselCascos {
+    height: 300px;
+  }
+}
