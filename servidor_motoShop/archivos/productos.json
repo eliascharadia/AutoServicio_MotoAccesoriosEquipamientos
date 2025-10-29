@@ -1,0 +1,99 @@
+[
+    {
+        "nombre": "Casco LS2 320 Stream Solid",
+        "descripcion": "El LS2 Stream Evo FF320 es un casco integral moderno diseñado para brindar máxima protección y confort. Su calota de HPTT combina ligereza y resistencia, mientras que su visor solar retráctil lo hace ideal para viajes urbanos y touring. Además, está pensado para quienes usan gafas, garantizando comodidad en cada trayecto.",
+        "precio": "226.485",
+        "path": "/images/casco1.png",
+        "tipo": "casco"
+    },
+    {
+        "nombre": "Casco LS2 800 Storm Nerve",
+        "descripcion": "Es la fusión perfecta entre estilo y funcionalidad, un casco ideal para disfrutar recorriendo las calles de la ciudad o rutas y autopistas.\n El casco STORM está hecho de KPA que lo hace liviano y seguro, además tiene máxima ventilación gracias a sus amplias tomas de aire en la parte superior de la calota.",
+        "precio": "393.029",
+        "path": "/images/casco2.png",
+        "tipo": "casco"
+    },
+    {
+        "nombre": "Casco LS2 320 Stream Evo Level",
+        "descripcion": "El LS2 Stream Evo FF320 es un casco integral moderno diseñado para brindar máxima protección y confort. Su calota de HPTT combina ligereza y resistencia, mientras que su visor solar retráctil lo hace ideal para viajes urbanos y touring. Además, está pensado para quienes usan gafas, garantizando comodidad en cada trayecto.",
+        "precio": "243.887",
+        "path": "/images/casco3.webp",
+        "tipo": "casco"
+    },
+    {
+        "nombre": "Casco LS2 436 Pioneer Solid",
+        "descripcion": "Este Casco fue desarrollado para uso profesional en todo terreno, en colaboración con nuestros pilotos LS2 de Cross, Enduro y Supermotard Championship Series. Por sus prestaciones, es un casco ideal para disfrutar de la aventura todo terreno.",
+        "precio": "353.168",
+        "path": "/images/casco4.webp",
+        "tipo": "casco"
+    },
+    {
+        "nombre": "Casco LS2 370 Easy Solid",
+        "descripcion": "Este casco ofrece una excelente relación precio / calidad y balancea muy bien las características de un casco integral con la comodidad de un casco modular.\n Diseñado para aquellos riders deportivos o de turismo, este es el casco para todo tipo de viajes gracias a sus características, que han sido desarrolladas con la mejor tecnología para garantizar la seguridad, protección y confort.",
+        "precio": "260.940",
+        "path": "/images/casco5.webp",
+        "tipo": "casco"
+    },
+    {
+        "nombre": "Casco LS2 906 Advant Noir",
+        "descripcion": "Casco modular muy versátil con mentonera rebatible a 180º Perfecto para cualquier tipo de conducción y para todas las condiciones meteorológicas. Calota fabricada con nuestro material KPA para mayor ligereza y seguridad. Amplia visera anti rayas preparada para el sistema antivaho, Pinlock Max Vision, y visor solar interior.",
+        "precio": "804.640",
+        "path": "/images/casco3.png",
+        "tipo": "casco"
+    },
+    {
+        "nombre": "Casco LS2 320 Stream Evo Impact Amarillo / Negro / Mate",
+        "descripcion": "El LS2 Stream Evo FF320 es un casco integral moderno diseñado para brindar máxima protección y confort. Su calota de HPTT combina ligereza y resistencia, mientras que su visor solar retráctil lo hace ideal para viajes urbanos y touring. Además, está pensado para quienes usan gafas, garantizando comodidad en cada trayecto.",
+        "precio": "243.887",
+        "path": "/images/casco4.png",
+        "tipo": "casco"
+    }
+    ,
+    {
+        "nombre": "Campera LS2 Narvik Hombre Negra",
+        "descripcion": "Campera LS2 Narvik ha sido diseñada para cubrir todas las estaciones y para ofrecer una protección y un rendimiento climáticos óptimos para un confort ideal. Un nuevo enfoque en prendas de protección avanzadas para la conducción en cualquier condición meteorológica. La chaqueta cuenta con amplios paneles de ventilación en el pecho, la espalda y los brazos para un control climático eficaz. Todas las protecciones son removibles para facilitar su limpieza.",
+        "precio": "489.139",
+        "path": "/images/indumentaria1.webp",
+        "tipo": "indumentaria"
+    }
+    ,
+    {
+        "nombre": "CCampera LS2 Sepang Hombre Negro / Rojo",
+        "descripcion": "Esta Campera fue diseñada para la comodidad durante todo el día, es una campera de cordura que se adapta a las condiciones de otoño, invierno y primavera; y es perfecta para quienes no quieren pagar por múltiples camperas, asegurando comodidad y protección homologada.",
+        "precio": "243.138",
+        "path": "/images/indumentaria1.png",
+        "tipo": "indumentaria"
+    }
+    ,
+    {
+        "nombre": "Campera LS2 Scout Hombre Negro / Gris",
+        "descripcion": "La Campera SCOUT 4 estaciones de LS2 , es la campera más versátil para salir a la ruta. La membrana impermeable e interior térmico desmontables; y sus grandes paneles de mesh que mejoran el flujo de aire en condiciones más cálidas, logran que puedas adaptar la campera a todas las estaciones y clima que se presente en tu camino. Todas las protecciones son removibles para facilitar su limpieza.",
+        "precio": "481.089",
+        "path": "/images/indumentaria2.webp",
+        "tipo": "indumentaria"
+    }
+    ,
+    {
+        "nombre": "Campera LS2 Gallant Hombre Negro",
+        "descripcion": "La campera GALLANT puede llevarte a cualquier parte, desde viajes alrededor del mundo hasta el brutal Rally Dakar. Su carácter utilitario es insuperable, comenzando con su exterior de cordura resistente a la abrasión, su membrana resistente al agua y respirable garantizan un viaje confortable y su interior térmico desmontable expande su uso incluso en condiciones más frías. Ofrece una ventilación increíble sobre sus brazos y cuerpo, que promueve activamente el flujo de aire. Con muchas opciones de almacenamiento la Gallant abre el camino para su próxima aventura, dentro y fuera de la carretera. Incluyen tecnología de protección contra impactos en espalda, codos y hombros con certificación europea EN1621-1:2012, Level 1 detalles reflectivos y sistema de acople con el pantalón Chart de LS2 Cordura.",
+        "precio": "559.016",
+        "path": "/images/indumentaria3.webp",
+        "tipo": "indumentaria"
+    }
+    ,
+    {
+        "nombre": "Campera LS2 Scout Mujer Negro / Gris",
+        "descripcion": "La Campera SCOUT MUJER 4 estaciones de LS2 , es la campera más versátil para salir a la ruta. La membrana impermeable e interior térmico desmontables; y sus grandes paneles de mesh que mejoran el flujo de aire en condiciones más cálidas, logran que puedas adaptar la campera a todas las estaciones y clima que se presente en tu camino. Todas las protecciones son removibles para facilitar su limpieza.",
+        "precio": "446.726",
+        "path": "/images/indumentaria4.webp",
+        "tipo": "indumentaria"
+    }
+    ,
+    {
+        "nombre": "Campera LS2 Apollo Hombre Negro / Gris",
+        "descripcion": "La Campera Apollo de LS2 es la aliada ideal para los motociclistas que buscan protección, versatilidad y confort en cualquier estación del año. Fabricada con tejido laminado de 3 capas y equipada con un forro térmico desmontable, ofrece un rendimiento superior frente a la lluvia, el viento y el frío. Sus paneles de ventilación con cierres magnéticos FidLock® aseguran una excelente transpirabilidad, mientras que las protecciones CE garantizan la máxima seguridad en la conducción.",
+        "precio": "963.000",
+        "path": "/images/indumentaria2.png",
+        "tipo": "indumentaria"
+    }
+]
