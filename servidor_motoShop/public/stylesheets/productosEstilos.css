@@ -40,9 +40,16 @@ h1{
   padding: 10px;
 }
 
+#contenidoCarousel > button{
+  display: block;
+  width: 200px;
+  margin: 0 auto;
+}
+
 #contenidoCarousel p{
   max-width: 600px;
   margin: 0 auto; /* Opcional: centra el párrafo */
+  text-align: center;
 }
 
 #contenidoCarousel > img{
@@ -74,7 +81,6 @@ h1{
   padding: 10px;
   margin: 0 auto;
 }
-
 
 
 footer{
