@@ -5,23 +5,38 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body {
+/* body {
     background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
     color: #ffffff;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+} */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #222725 0%, #899878 100%);
 }
 
-.navbar {
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    padding: 1rem 2rem;
+main{
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.3);
+    max-width: 70vh;
+    border-radius: 15px;
 }
+
+h1{
+  color: #F7F7F2;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+
 
 .logo-contenedor {
     display: flex;
@@ -46,103 +61,9 @@ body {
     font-weight: 700;
 }
 
-.nav-links {
-    display: flex;
-    gap: 1.5rem;
-}
 
-.nav-links a {
-    color: #fff;
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-}
 
-.nav-links a:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
 
-.nav-links a.active {
-    background-color: rgba(255, 255, 255, 0.3);
-    font-weight: 600;
-}
-
-.contenido-principal {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
-    text-align: center;
-}
-
-.card-bienvenida {
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 2.5rem;
-    max-width: 500px;
-    width: 100%;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-.titulo-bienvenida {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    font-weight: 700;
-}
-
-.subtitulo-bienvenida {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    opacity: 0.9;
-}
-
-.input-grupo {
-    margin-bottom: 1.5rem;
-    text-align: left;
-}
-
-.input-grupo label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-}
-
-.input-grupo input {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    border: none;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.9);
-    font-size: 1rem;
-    color: #333;
-}
-
-.input-grupo input:focus {
-    outline: 2px solid #fff;
-    background-color: white;
-}
-
-.btn {
-    background-color: #fff;
-    color: #6a11cb;
-    border: none;
-    padding: 0.8rem 2rem;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    width: 100%;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-}
 
 .estudiantes {
     margin-top: 2rem;
@@ -160,18 +81,5 @@ footer {
     .navbar {
         flex-direction: column;
         gap: 1rem;
-    }
-    
-    .nav-links {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .welcome-card {
-        padding: 1.5rem;
-    }
-    
-    .welcome-title {
-        font-size: 2rem;
     }
 }
