@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrusel de Productos</title>
+    <link rel="icon" href="/fotos/MotoShopLogo.png" type="image/png">
     <style>
         @import url("../stylesheets/productosEstilos.css");
     </style>
@@ -45,153 +46,73 @@
                 </div> 
             </div> 
         </nav>
-    <!-- <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom">
-        <ul class="navbar-nav flex-grow-1 justify-content-between">
-            <li class="nav-item">
-                <div class="logo">MA</div>
-                <div class="app-nombre">MotoShop</div>
-            </li>
-            <li>
-                <a class="nav-link" href="http://localhost:3000/bienvenida" aria-label="Aperture">Inicio</a>
-            </li>
-        </ul>
-        <div class="offcanvas-body">
-        </div>
-        <div class="offcanvas-body">
-            <a href="http://localhost:3000/bienvenida">Inicio</a>
-            <a href="#" class="active">Productos</a>
-            <a href="#">Contacto</a>
-        </div>
-    </nav> -->
     
     <!-- Contenido principal -->
     <main class="contenido-principal">
-        <h1>Nuestros Productos Destacados</h1>
+        <h1 style="color: #F7F7F2;">Nuestros Productos Destacados</h1>
 
-        <div id="carouselCascos" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-indicators">
-                <% const cascos = productos.filter(producto => producto.tipo == "casco"); %>
-                <% for (let i = 0; i < cascos.length; i++){ %>
-                <button type="button" data-bs-target="#carouselCascos" data-bs-slide-to="<%= i %>" 
-                        class="<%= i === 0 ? 'active' : '' %>"></button>
-                <% } %>
-            </div>
-
+        <div id="carouselCascos" class="carousel slide">
             <div class="carousel-inner">
-                <% for (let i = 0; i < cascos.length; i++){ 
-                    const casco = cascos[i];
-                %>
+                <h2>Cascos</h2>
+                <% const cascos = productos.filter(producto => producto.tipo == "casco");
+                for (let i = 0; i < cascos.length; i += 3) { %>
                 <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
-                    <!-- Imagen con clases para tamaño fijo -->
-                    <img src="<%= casco.path %>" class="d-block w-100 carousel-image-fixed" alt="<%= casco.nombre %>">
-                    <div class="carousel-caption">
-                        <h5><%= casco.nombre %></h5>
-                        <p class="d-none d-md-block"><%= casco.descripcion %></p>
-                        <p class="h5">$<%= casco.precio %></p>
-                        <a class="btn btn-primary btn-sm" href="#">Comprar</a>
+                    <div class="row">
+                    <% for (let j = i; j < i + 3 && j < cascos.length; j++) {
+                        const casco = cascos[j]; %>
+                        <div class="col-md-4 mb-3" id="contenidoCarousel">
+                            <img src="<%= casco.path %>" class="d-block w-100" alt="<%= casco.nombre %>">
+                            <h5 class="mt-3"><%= casco.nombre %></h5>
+                            <p class="mt-3"><%= casco.descripcion %></p>
+                            <button class="btn btn-dark mt-5">Agregar al carrito</button>
+                            <p class="text-success">¡En stock!</p>
+                        </div>
+                    <% } %>
                     </div>
                 </div>
                 <% } %>
             </div>
-
-            <!-- Controles -->
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselCascos" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Anterior</span>
+                <span class="visually-hidden">Previous</span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#carouselCascos" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Siguiente</span>
+                <span class="carousel-control-next-icon" aria-hidden="true" ></span>
+                <span class="visually-hidden">Next</span>
             </button>
         </div>
 
 
-
-<!-- 
-        <div class="carrusel-productos">
-
-            
-
-            <div class="contenedor-productos" id="productosScroll2">
-                <% const indumentaria = productos.filter(producto => producto.tipo == "indumentaria"); 
-                for (let i = 0; i < indumentaria.length; i ++){ 
-                    const indu = indumentaria[i];
-                    console.log(indu.path);
-                    %>
-                    <div class="tarjeta-producto"> -->
-                    <!-- Imagen del producto -->
-                        <!-- <img src="<%= indu.path %>" 
-                            alt="<%= indu.nombre %>" 
-                            class="imagen-producto">
-                        
-                        <div class="producto-info"> -->
-                            <!-- Nombre del producto -->
-                            <!-- <h2 class="producto-nombre"><%= indu.nombre %></h2> -->
-                            
-                            <!-- Descripción -->
-                            <!-- <p class="producto-descripcion"><%= indu.descripcion %></p> -->
-                            
-                            <!-- Precio -->
-                            <!-- <div class="producto-precio">Precio: $<%= indu.precio %></div> -->
-                            
-                            <!-- Rating -->
-                            <!-- <div class="producto-rating">
-                                <span class="star">★</span>
-                                <span class="star">★</span>
-                                <span class="star">★</span>
-                                <span class="star">★</span>
-                                <span class="star">☆</span>
-                                <span>(4.2)</span>
-                            </div> -->
-                            
-                            <!-- Botón de compra -->
-                            <!-- <button class="boton-compra">Añadir al Carrito</button> -->
-                            
-                            <!-- Info de stock -->
-                            <!-- <div class="informacion-stock">✓ En stock • Envío gratis</div> -->
-                        <!-- </div> -->
-                    <!-- </div>
+        <div id="carouselIndu" class="carousel slide">
+            <div class="carousel-inner">
+                <h2>Indumentaria</h2>
+                <% const indumentaria = productos.filter(producto => producto.tipo == "indumentaria");
+                for (let i = 0; i < indumentaria.length; i += 3) { %>
+                <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+                    <div class="row">
+                    <% for (let j = i; j < i + 3 && j < indumentaria.length; j++) {
+                        const indu = indumentaria[j]; %>
+                        <div class="col-md-4 mb-3" id="contenidoCarousel">
+                            <img src="<%= indu.path %>" class="d-block w-100" alt="<%= indu.nombre %>">
+                            <h5 class="mt-3"><%= indu.nombre %></h5>
+                            <p class="mt-3"><%= indu.descripcion %></p>
+                            <button class="btn btn-dark mt-3">Agregar al carrito</button>
+                            <p class="text-success">¡En stock!</p>
+                        </div>
+                    <% } %>
+                    </div>
+                </div>
                 <% } %>
             </div>
-
-            <button class="nav-boton2 prev">‹</button>
-            <button class="nav-boton2 siguiente">›</button>
-
-        </div> -->
-
-
-        <script>
-            // JavaScript para la navegación con botones
-            document.querySelector('.nav-boton.siguiente').addEventListener('click', function() {
-                document.getElementById('productosScroll').scrollBy({
-                    left: 300,
-                    behavior: 'smooth'
-                });
-            });
-
-
-            document.querySelector('.nav-boton.prev').addEventListener('click', function() {
-                document.getElementById('productosScroll').scrollBy({
-                    left: -300,
-                    behavior: 'smooth'
-                });
-            });
-
-            document.querySelector('.nav-boton2.siguiente').addEventListener('click', function() {
-                document.getElementById('productosScroll2').scrollBy({
-                    left: 300,
-                    behavior: 'smooth'
-                });
-            });
-
-
-            document.querySelector('.nav-boton2.prev').addEventListener('click', function() {
-                document.getElementById('productosScroll2').scrollBy({
-                    left: -300,
-                    behavior: 'smooth'
-                });
-            });
-        </script>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndu" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselIndu" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true" ></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
 
     </main>
     

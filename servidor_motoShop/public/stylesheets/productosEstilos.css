@@ -1,46 +1,114 @@
 body {
   display: flex;
   flex-direction: column;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
 }
+
+h1{
+  color: #F7F7F2;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.carousel-item img{
+  width: 100%;
+  height: auto;
+  background-color: rgb(255, 255, 255);
+  padding-block: 10px;
+}
+
 
 .contenido-principal{
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: rgb(94, 118, 141);
+  background: linear-gradient(135deg, #222725 0%, #899878 100%);   
+  padding-block: 50px;
+  gap: 50px;
 }
 
-#carouselCascos {
-  height: 500px; /* Altura fija */
-  width: 500px;
-  overflow: hidden;
+.contenido-principal h1{
+  padding-block: 10px;
 }
 
-.carousel-inner {
-  height: 100%;
+
+#contenidoCarousel > img h5 p button {
+  /* height: 100%;
+  text-align: center; */
+  padding: 10px;
 }
 
-.carousel-item {
-  height: 100%;
+#contenidoCarousel p{
+  max-width: 600px;
+  margin: 0 auto; /* Opcional: centra el párrafo */
 }
 
-/* Imágenes con tamaño fijo y recorte inteligente */
-.carousel-image-fixed {
-  height: 100%;
-  width: 100%;
-  object-fit: cover; /* ¡IMPORTANTE! Recorta y mantiene proporción */
-  object-position: center; /* Enfoca el centro de la imagen */
-  padding-bottom: 20px;
+#contenidoCarousel > img{
+  border-radius: 15px;
 }
 
-.carousel-caption {
-  background: rgba(0, 0, 0, 0.6);
-  border-radius: 10px;
+
+
+
+#carouselCascos{
+  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #899878 0%, #E4E6C3 100%); 
+  border-radius: 15px;
+  display: flex;
+	justify-content: center;
+  max-width: 100%;
+  padding: 10px;
+  margin: 0 auto;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+
+#carouselIndu{
+  box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #899878 0%, #E4E6C3 100%); 
+  border-radius: 15px;
+  display: flex;
+	justify-content:center;
+  max-width: 100%;
+  padding: 10px;
+  margin: 0 auto;
+}
+
+
+
+footer{
+  background: linear-gradient(135deg, #222725 0%, #899878 100%);
+  text-align: center;
+}
+
+
+@media (min-width: 768px) {
   #carouselCascos {
-    height: 300px;
+    max-width: 750px;
+  }
+
+  #carouselIndu {
+    max-width: 750px;
+  }
+}
+
+/* Escritorio */
+@media (min-width: 992px) {
+  #carouselCascos {
+    max-width: 900px;
+  }
+  #carouselIndu {
+    max-width: 900px;
+  }
+}
+
+/* Pantallas grandes */
+@media (min-width: 1200px) {
+  #carouselCascos {
+    max-width: 1000px;
+  }
+  #carouselIndu {
+    max-width: 1000px;
   }
 }
