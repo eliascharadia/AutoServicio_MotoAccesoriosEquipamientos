@@ -1,4 +1,4 @@
-const Producto = require("../modules/productos")
+const Producto = require("../models/productos")
 
 const getController = async (request, response) => {
     const productosObj = await Producto.obtenerTodos();
