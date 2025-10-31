@@ -32,6 +32,29 @@ class Producto {
         return retorno[0];
     }
 
+    static async agregar(obj_producto, file){
+        let rta = true;
+
+        try {
+
+            let extension = mime.extension(file.mimetype);
+            let path = file.destination + obj_producto.codigo + "." + extension;
+
+            obj_producto.path = path.split("public/")[1];
+
+            fs.renameSync(file.path, path);
+
+            //db
+            await db.query("INSERT INTO `productos`(`id`, `nombre`, `descripcion`, `precio`, `path`, `tipo`, `stock`) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                [obj_producto.id, obj_producto.nombre, obj_producto.descripcion, obj_producto.precio, obj_producto.path, obj_producto.tipo]);
+            
+        }
+        catch(err){
+            rta = false;
+        }
+
+        return rta;
+    }
     
 
 };
