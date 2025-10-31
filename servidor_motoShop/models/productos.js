@@ -1,7 +1,8 @@
 
-const PATH_ARCHIVO = "./archivos/productos.json";
+//const PATH_ARCHIVO = "./archivos/productos.json";
 
 const fs = require('fs');
+const mine = require('mime-types');
 
 const db = require('./db');
 
@@ -22,6 +23,16 @@ class Producto {
         return retorno;
     }
 
+    static async obtenerUno(id) {
+
+        let retorno = {};
+
+        [retorno] = await db.query("SELECT * FROM `productos` WHERE `id` = ?", [id]);
+
+        return retorno[0];
+    }
+
+    
 
 };
 
