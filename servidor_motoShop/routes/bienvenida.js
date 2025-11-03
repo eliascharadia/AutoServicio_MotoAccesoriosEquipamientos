@@ -11,18 +11,9 @@ const upload = multer({// donde se van a guardar los archivos fisicamente
                 })
     });
 
-
-const { postController, getController, putController, deleteController } = require('../controllers/controllerProductos');
-
-
-
-
-
 rutaBienvenida.get('/', function(req, res, next) {
   res.render('bienvenida', { titulo: 'Bievenida' });
 });
 
-
-rutaBienvenida.get('/productos', getController);
 
 module.exports = rutaBienvenida;
