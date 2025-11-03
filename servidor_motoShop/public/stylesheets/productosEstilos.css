@@ -42,7 +42,7 @@ h1{
 
 #contenidoCarousel > button{
   display: block;
-  width: 200px;
+  width: 165px;
   margin: 0 auto;
 }
 
@@ -68,6 +68,11 @@ h1{
   max-width: 100%;
   padding: 10px;
   margin: 0 auto;
+}
+
+button.carousel-control-prev, button.carousel-control-next{
+  /* background-color: black; */
+  width: 7%;
 }
 
 
