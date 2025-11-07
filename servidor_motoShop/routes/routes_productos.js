@@ -10,9 +10,14 @@ const upload = multer({// donde se van a guardar los archivos fisicamente
     });
 
 
-const { postController, getController, putController, deleteController } = require('../controllers/controllerProductos');
+const { postController, getController, putController, deleteController, getCarritoController } = require('../controllers/controller_bd_mysql');
+
 
 
 rutaProductos.get('/', getController);
+
+rutaProductos.get('/carrito', getCarritoController);
+
+
 
 module.exports = rutaProductos;
