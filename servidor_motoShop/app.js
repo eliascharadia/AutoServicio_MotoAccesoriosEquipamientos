@@ -8,10 +8,11 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var bienvenidaRouter = require('./routes/bienvenida');
 
-var usuariosRouter = require('./routes/usuarios');
+var usuariosRouter = require('./routes/routes_usuarios');
 
 var productosRouter = require('./routes/routes_productos');
 
+var ventasRouter = require('./routes/routes_ventas');
 
 var app = express();
 
@@ -29,9 +30,11 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/bienvenida', bienvenidaRouter);
 
-app.use('/usuarios', usuariosRouter);
+app.use('/usuarios', usuariosRouter); // no lo uso
 
 app.use('/productos', productosRouter);
+
+app.use('/ventas', ventasRouter);
 
 
 // catch 404 and forward to error handler
