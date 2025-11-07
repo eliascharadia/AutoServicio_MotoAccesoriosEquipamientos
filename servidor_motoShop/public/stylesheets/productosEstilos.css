@@ -87,6 +87,20 @@ button.carousel-control-prev, button.carousel-control-next{
   margin: 0 auto;
 }
 
+.modal-header {
+  background: linear-gradient(135deg, #899878 0%, #E4E6C3 100%); 
+  color: white;
+}
+
+.modal-body {
+  background-color: #f8f9fa; /* Gris claro */
+  color: #212529;
+}
+
+.modal-footer {
+  background-color: #e9ecef;
+}
+
 
 footer{
   background: linear-gradient(135deg, #222725 0%, #899878 100%);
