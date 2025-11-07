@@ -1,0 +1,58 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1{
+  color: #F7F7F2;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+
+
+#contenedor-carrito{
+    box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.3);
+    background-color: #929088;
+    border-radius: 14px;
+    padding: 50px;
+}
+
+#tabla-carrito tbody img{
+    width: 50px;
+    height: 50px;
+}
+
+.contenido-principal{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #222725 0%, #899878 100%);   
+  padding-block: 50px;
+  gap: 50px;
+}
+
+.precio-total{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+footer{
+  background: linear-gradient(135deg, #222725 0%, #899878 100%);
+  text-align: center;
+}
+
+
+
