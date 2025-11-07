@@ -108,6 +108,14 @@ footer{
 }
 
 
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(0, 0, 0);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+} /* Modifique el estilo de los botones del carrusel para que se vean mas */
+
 @media (min-width: 768px) {
   #carouselCascos {
     max-width: 750px;
