@@ -54,7 +54,8 @@
                         <div class="col-md-4 mb-3" id="contenidoCarousel">
                             <img src="<%= casco.path %>" class="d-block w-100" style="width: 50px; height: 300px;"   alt="<%= casco.nombre %>">
                             <h5 class="mt-3"><%= casco.nombre %></h5>
-                            <p class="mt-3"><%= casco.descripcion %></p>
+                            <p class="mt-3 descripcion"><%= casco.descripcion %></p>
+                            <p class="mt-3">Precio: $ <%= casco.precio %></p>
                             <button class="btn btn-dark mt-5" data-obj='<%= JSON.stringify(casco) %>' name="AgregarCarrito">Agregar al carrito</button>
                             <% if (casco.stock <= 0) { %>
                                 <p class="text-danger">Sin stock</p>
@@ -90,7 +91,8 @@
                         <div class="col-md-4 mb-3" id="contenidoCarousel">
                             <img src="<%= indu.path %>" class="d-block w-100" style="width: 50px; height: 300px;" alt="<%= indu.nombre %>">
                             <h5 class="mt-3"><%= indu.nombre %></h5>
-                            <p class="mt-3"><%= indu.descripcion %></p>
+                            <p class="mt-3 descripcion"><%= indu.descripcion %></p>
+                            <p class="mt-3">Precio: $ <%= indu.precio %></p>
                             <button class="btn btn-dark mt-3" data-obj='<%= JSON.stringify(indu) %>' name="AgregarCarrito">Agregar al carrito</button>
                             <% if (indu.stock <= 0) { %>
                                 <p class="text-danger">Sin stock</p>
