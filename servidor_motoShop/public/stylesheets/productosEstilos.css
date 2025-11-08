@@ -40,16 +40,26 @@ h1{
   padding: 10px;
 }
 
-#contenidoCarousel > button{
-  display: block;
-  width: 165px;
-  margin: 0 auto;
+#contenidoCarousel {
+  display: flex;
+  flex-direction: column;     /* ordena verticalmente */
+  justify-content: space-between; /* distribuye espacio entre descripción y botón */
 }
 
-#contenidoCarousel p{
+#contenidoCarousel > button{
+  margin-top: auto;
+}
+
+#contenidoCarousel > p{
   max-width: 600px;
   margin: 0 auto; /* Opcional: centra el párrafo */
   text-align: center;
+  max-height: 100px;     /* limita la altura visible */
+  overflow-y: auto;
+}
+
+.descripcion::-webkit-scrollbar {
+  display: none;
 }
 
 #contenidoCarousel > img{
