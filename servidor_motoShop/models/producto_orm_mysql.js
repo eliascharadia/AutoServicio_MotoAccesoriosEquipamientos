@@ -27,7 +27,12 @@ const ProductoModel = sequelize.define("Producto", {
     tipo: {
         type: DataTypes.STRING,
         allowNull: false
+    },
+    stock: {
+        type: DataTypes.INTEGER,
+        allowNull: false
     }
+
 },
     {
         tableName: "productos",
