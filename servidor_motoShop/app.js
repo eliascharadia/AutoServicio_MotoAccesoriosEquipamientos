@@ -8,7 +8,7 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var bienvenidaRouter = require('./routes/bienvenida');
 
-var usuariosRouter = require('./routes/routes_usuarios');
+var usuariosRouter = require('./routes/admin/usuarios');
 
 var productosRouter = require('./routes/routes_productos');
 
@@ -30,7 +30,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/bienvenida', bienvenidaRouter);
 
-app.use('/usuarios', usuariosRouter); // no lo uso
+app.use('/admin/usuarios', usuariosRouter); // no lo uso
 
 app.use('/productos', productosRouter);
 
