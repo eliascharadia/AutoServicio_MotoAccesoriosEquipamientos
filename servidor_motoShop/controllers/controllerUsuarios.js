@@ -4,7 +4,7 @@ const getController = async (request, response) => {
     const usuarios = await Usuario.obtenerTodos();
     const scripts = [{src:"../javascripts/usuario.js"}];
 
-    response.render('usuarios', { scripts: scripts, users: JSON.stringify(usuarios)});
+    response.render('login', { scripts: scripts, users: JSON.stringify(usuarios)});
 
 };
 

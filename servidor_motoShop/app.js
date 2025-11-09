@@ -30,7 +30,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/bienvenida', bienvenidaRouter);
 
-app.use('/admin/usuarios', usuariosRouter); // no lo uso
+app.use('/admin/login', usuariosRouter); // no lo uso
 
 app.use('/productos', productosRouter);
 
