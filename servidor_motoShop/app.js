@@ -9,7 +9,8 @@ var usersRouter = require('./routes/users');
 var bienvenidaRouter = require('./routes/bienvenida');
 
 var usuariosRouter = require('./routes/admin/usuarios');
-
+var dashboardRouter = require('./routes/admin/dashboard'); // Importar la ruta del dashboard
+var usuarioRouter = require('./routes/auth');
 var productosRouter = require('./routes/routes_productos');
 
 var ventasRouter = require('./routes/routes_ventas');
@@ -26,11 +27,23 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+const session = require('express-session');
+
+app.use(session({
+  //clave para firmar la cookie de session
+  secret: 'miClaveSecreta123', // Cambiar por una clave secreta fuerte en variables de entorno
+  resave: false,
+  saveUninitialized: false
+}));
+
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/bienvenida', bienvenidaRouter);
 
-app.use('/admin/login', usuariosRouter); // no lo uso
+app.use('/admin', usuarioRouter);
+app.use('/admin/login', usuariosRouter);
+app.use('/admin/dashboard', dashboardRouter); // Ruta para el dashboard
 
 app.use('/productos', productosRouter);
 

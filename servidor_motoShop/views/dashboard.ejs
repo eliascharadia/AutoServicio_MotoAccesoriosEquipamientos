@@ -37,6 +37,12 @@
     </nav>
    
    <div class="container">
+        <% if(usuario) { %>
+
+        <p> 👋 Hola, <%= usuario.email %></p>
+        <p> <a href="/admin/logout">Cerrar sesion</a> </p>
+
+    <% } %>
         <br>
     <table class="table table-hover">
         <tr>
