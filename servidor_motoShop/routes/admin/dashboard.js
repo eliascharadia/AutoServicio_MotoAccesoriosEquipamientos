@@ -13,8 +13,9 @@ const upload = multer({
             })
 });
 
+const {verificarSession} = require("../../middlewares/verificar");
 
-ruta_dashboard.get('/', getController);
+ruta_dashboard.get('/', verificarSession ,getController);
 
 // ruta_dashboard.get('/nuevo', getNewPhotoController);
 
