@@ -30,11 +30,17 @@ body {
 
 /* Estilos del Navbar */
 .navbar {
-    padding: 0.25rem 0;  
+    padding: 0.25rem 0;
+    /* background-color: #212529; */
 }
 
 .nav-link {
     padding: 0.25rem 0.75rem !important;  
+    position: relative;
+    background-color: #212529;
+}
+.navbar-nav{
+    background-color: #212529;
 }
 
 .navbar-brand {
@@ -44,6 +50,7 @@ body {
     align-items: center;
     gap: 0.5rem;
     transition: var(--transition);
+    background-color: #212529;
 }
 
 .navbar-brand:hover {
