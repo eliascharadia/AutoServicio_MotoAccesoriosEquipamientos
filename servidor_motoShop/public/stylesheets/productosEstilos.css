@@ -62,6 +62,14 @@ h1{
   display: none;
 }
 
+.descripcion {
+  padding: 20px;
+}
+
+.nombreCasco, .nombreIndu{
+  text-align: center;
+}
+
 #contenidoCarousel > img{
   border-radius: 15px;
 }
