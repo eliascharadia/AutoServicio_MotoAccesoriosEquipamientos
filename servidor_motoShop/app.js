@@ -8,7 +8,6 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var bienvenidaRouter = require('./routes/bienvenida');
 
-var usuariosRouter = require('./routes/admin/usuarios');
 var dashboardRouter = require('./routes/admin/dashboard'); // Importar la ruta del dashboard
 var usuarioRouter = require('./routes/auth');
 var productosRouter = require('./routes/routes_productos');
@@ -41,8 +40,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/bienvenida', bienvenidaRouter);
 
-app.use('/admin', usuarioRouter);
-app.use('/admin/login', usuariosRouter);
+app.use('/admin', usuarioRouter); // incluye /admin/login
 app.use('/admin/dashboard', dashboardRouter); // Ruta para el dashboard
 
 app.use('/productos', productosRouter);
