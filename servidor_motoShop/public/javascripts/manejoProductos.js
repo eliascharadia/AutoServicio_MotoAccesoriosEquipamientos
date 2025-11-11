@@ -8,10 +8,24 @@ document.addEventListener('DOMContentLoaded', function() {
             let obj= boton.getAttribute("data-obj");
             let obj_dato = JSON.parse(obj);
             agregarAlCarrito(obj_dato);
+            actualizarContadorCarrito();
         });
     });
-
+    actualizarContadorCarrito();
 });
+
+function actualizarContadorCarrito() {
+  const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  const contador = document.getElementById('contadorCarrito');
+
+  if (carrito.length > 0) {
+    contador.style.display = 'inline';
+    contador.textContent = carrito.length;
+  } else {
+    contador.style.display = 'none';
+  }
+}
+
 
 
 function obtenerCarrito() {

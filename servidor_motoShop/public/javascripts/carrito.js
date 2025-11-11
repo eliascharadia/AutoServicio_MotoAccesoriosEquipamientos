@@ -2,11 +2,22 @@
 document.addEventListener('DOMContentLoaded', function() {
     
     mostrarCarrito();
-    
+    actualizarContadorCarrito();
     
     
 });
 
+function actualizarContadorCarrito() {
+  const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+  const contador = document.getElementById('contadorCarrito');
+
+  if (carrito.length > 0) {
+    contador.style.display = 'inline';
+    contador.textContent = carrito.length;
+  } else {
+    contador.style.display = 'none';
+  }
+}
 
 /**
  * La función `mostrarCarrito` muestra en la página web los productos que hay en el carrito junto con sus detalles,
