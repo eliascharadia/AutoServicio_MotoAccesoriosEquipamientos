@@ -29,8 +29,15 @@
                             </li> <li class="nav-item">
                                 <a class="nav-link" href="http://localhost:3000/productos">Productos</a>
                             </li>
-                            <li class="nav-item">
-                                <i class="fa-solid fa-cart-shopping" id="carrito-cant" > </i>
+                            <li class="nav-item position-relative">
+                                <a href="http://localhost:3000/productos/carrito" class="nav-link">
+                                    <i class="bi bi-cart" style="font-size: 1.5rem;" id="carrito-cant" ></i>
+                                    <span id="contadorCarrito" 
+                                          class="position-absolute badge rounded-pill bg-danger"
+                                          style="top: -5px; right: -10px; font-size: 0.7rem; display: none;">
+                                        0
+                                    </span>
+                                </a>
                             </li>
                         </ul> 
                     </div> 
