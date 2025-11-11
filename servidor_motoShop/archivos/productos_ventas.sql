@@ -1,0 +1,12 @@
+USE `motoshop`;
+
+CREATE TABLE `productos_ventas` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `ventaId` INT(11) NOT NULL,
+  `productoId` INT(11) NOT NULL,
+  `cantidad` INT(11) NOT NULL DEFAULT 1,
+  `precio` DECIMAL(10,2) NOT NULL,
+  PRIMARY KEY (`id`),
+  FOREIGN KEY (`ventaId`) REFERENCES `ventas`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (`productoId`) REFERENCES `productos`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

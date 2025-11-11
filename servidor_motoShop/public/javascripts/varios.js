@@ -1,6 +1,8 @@
 const URL_API = "http://localhost:3000/"; 
 
-let finalizoCompra = false;
+function irInicio(){
+    window.location.href = 'http://localhost:3000/bienvenida';
+}
 
 const manejadorFetch = async (url, options) => {
     return await fetch(url, options)

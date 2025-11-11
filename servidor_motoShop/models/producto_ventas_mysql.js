@@ -1,4 +1,4 @@
-const ProductoVentaORM = require('./productoVenta_orm');
+const ProductoVentaORM = require('./producto_venta_orm');
 
 class ProductoVenta {
 

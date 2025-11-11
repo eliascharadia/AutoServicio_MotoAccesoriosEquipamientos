@@ -1,0 +1,83 @@
+<%- include('./layout/header') %>
+    
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom" data-bs-theme="dark">
+        <div class="container"> <a class="navbar-brand d-md-none" href="#"> 
+            <svg class="bi" width="24" height="24" aria-hidden="true">
+                <use xlink:href="#aperture">
+                </use>
+            </svg>Aperture
+            </a> 
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas" aria-label="Toggle navigation"> 
+                    <span class="navbar-toggler-icon"></span> 
+                </button> 
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel"> 
+                    <div class="offcanvas-header"> 
+                        <h5 class="offcanvas-title" id="offcanvasLabel">Aperture</h5> 
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button> 
+                    </div> 
+                    <div class="offcanvas-body"> 
+                        <ul class="navbar-nav flex-grow-1 justify-content-between"> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">MA</a>
+                            </li> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">MotoShop</a>
+                            </li> 
+                            <li class="nav-item">
+                                <a class="nav-link" href="http://localhost:3000/bienvenida">Inicio</a>
+                            </li> <li class="nav-item">
+                                <a class="nav-link" href="http://localhost:3000/productos">Productos</a>
+                            </li>
+                            <li class="nav-item">
+                                <i class="fa-solid fa-cart-shopping" id="carrito-cant" > </i>
+                            </li>
+                        </ul> 
+                    </div> 
+                </div> 
+            </div> 
+        </nav>
+
+
+
+    <!-- Modal de Ticket -->
+    <div class="modal fade" id="modalTicket" tabindex="-1" aria-labelledby="modalTicketLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="modalTicketLabel">🧾 Ticket de Compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="irInicio()" aria-label="Cerrar"></button>
+                </div>
+                
+                <div class="modal-body">
+                    <p class="text-muted text-center" id="fecha-ticket"></p>
+                    <div id="detalle-productos"></div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total:</span>
+                        <span id="total-ticket"></span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>N° de orden:</span>
+                        <span id="numeroOrden-ticket"></span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Nombre Cliente:</span>
+                        <span id="nombreCliente-ticket"></span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Fecha:</span>
+                        <span id="fecha-ticket"></span>
+                    </div>
+                    <p class="text-center mt-3 mb-0">¡Gracias por tu compra! 🏍️</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="hacerPDF()">Descargar PDF</button>
+                </div>
+
+            </div>
+        </div>
+
+<%- include('./layout/footer') %>

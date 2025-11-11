@@ -1,10 +1,11 @@
-const VentaORM = require('./venta_orm');
+const { VentaModel, ProductoModel } = require("./relaciones");
+
 
 class Venta {
 
     // Obtener todas las ventas
     static async obtenerTodos() { 
-        return await VentaORM.findAll();
+        return await VentaModel.findAll();
     }
 
     // Agregar una nueva venta
@@ -12,7 +13,7 @@ class Venta {
         let rta = true;
 
         try {
-            await VentaORM.create({
+            return await VentaModel.create({
                 nombreUsuario: obj_venta.nombreUsuario,
                 fecha: obj_venta.fecha || new Date(),
                 total: obj_venta.total
@@ -31,7 +32,7 @@ class Venta {
         let rta = true;
 
         try {
-            await VentaORM.update(
+            await VentaModel.update(
                 {
                     total: obj_venta.total
                 },
@@ -58,7 +59,7 @@ class Venta {
             const venta_delete = await Venta.obtenerUno(obj_venta.id);
 
             if (venta_delete) {
-                await VentaORM.destroy({
+                await VentaModel.destroy({
                     where: {
                         id: obj_venta.id
                     }
@@ -75,7 +76,27 @@ class Venta {
 
     // Obtener una venta por ID
     static async obtenerUno(id) { 
-        return await VentaORM.findByPk(id);
+        return await VentaModel.findByPk(id);
+    }
+
+    static async obtenerVentasConProductos(id){
+        let rta = true;
+        try {
+          const venta = await VentaModel.findByPk(id, {
+          include: {
+            model: ProductoModel,
+            through: { attributes: ["cantidad"] } // Trae también la cantidad desde la tabla intermedia
+          }
+        });
+        return venta;
+            
+        } catch (error) {
+
+            console.log("Error al eliminar venta: " + error.message);
+            rta = false;
+        }
+
+        return rta;
     }
 }
 
