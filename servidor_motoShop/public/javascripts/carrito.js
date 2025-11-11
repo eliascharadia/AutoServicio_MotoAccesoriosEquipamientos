@@ -4,15 +4,14 @@ document.addEventListener('DOMContentLoaded', function() {
     mostrarCarrito();
     
     
-    let banderaTicket = document.getElementsByClassName("banderaTicket")[0];
-    let valorTexto = banderaTicket.textContent.trim(); // "true" o "false"
-    let valorBooleano = (valorTexto === "true");
-    if (valorBooleano){
-        mostrarTciketModal();
-    }
     
 });
 
+
+/**
+ * La función `mostrarCarrito` muestra en la página web los productos que hay en el carrito junto con sus detalles,
+ * y permite interactuar con ellos, como aumentar o disminuir la cantidad o eliminar artículos.
+ */
 
 function mostrarCarrito() {
     const productosEnCarrito = obtenerCarrito();
@@ -72,6 +71,11 @@ function manipularCantidad(idProducto, accion){
     guardarCarrito(carrito);
 
 }
+
+/**
+ * La función `asignarEventos` asigna eventos de clic a los botones que permiten eliminar,
+ * aumentar o disminuir los productos en un carrito de compras.
+ */
 
 function asignarEventos(){
     
@@ -150,6 +154,13 @@ function guardarCarrito(carrito) {
 }
 
 
+/**
+ * La función `finalizarCompra` envía una solicitud POST a un endpoint específico de la API con el nombre del usuario
+ * y el monto total de la compra, y luego muestra la respuesta en la consola.
+ * @param nombreUsuario - nombre del usuario que hizo la compra
+ * @returns La función `finalizarCompra` devuelve el `id` de la venta creada.
+ */
+
 async function finalizarCompra(nombreUsuario) {
     const total = calcularTotal();
 
@@ -172,10 +183,56 @@ async function finalizarCompra(nombreUsuario) {
     } else {
         console.error("❌ Error al crear venta:", data);
     }
+    return data.data.id;
+}
+
+
+
+/**
+ * La función `registrarVentaConProductos` envía de forma asíncrona una solicitud POST para registrar una venta con sus productos
+ * y gestiona la respuesta según el resultado.
+ * @param idVenta - El parámetro `idVenta` representa el ID de la venta o transacción en la que se quiere registrar un producto.
+ * Esta función `registrarVentaConProductos` está diseñada para registrar una venta con un producto específico y su cantidad correspondiente.
+ * @param idProducto - El parámetro `idProducto` representa el identificador único del producto que se está vendiendo en la transacción.
+ * Este identificador se usa para asociar el producto con el registro de la venta en el sistema.
+ * @param cantidad - `cantidad` es la cantidad de unidades del producto que se venden en la transacción.
+ * Indica cuántas unidades de un producto específico se incluyen en la venta.
+ */
+
+async function registrarVentaConProductos(idVenta, idProducto, cantidad) {
+
+    const body = {
+        ventaId: idVenta,
+        productoId: idProducto,
+        cantidad: cantidad
+    };
+
+    const opciones = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    };
+
+    try {
+
+        const res = await manejadorFetch(URL_API + `ventas/ventaConProductos/${idVenta}`, opciones);
+        const data = await res.json();
+
+        if (res.ok) {
+            console.log("✅ Venta con productos creada:", data);
+        } else {
+            console.error("❌ Error al crear venta:", data);
+        }
+    }catch(error){
+        console.log(error.message);
+    }
 }
 
 
 function mostrarTotal(){
+    // Esta funcion muestra el footer de la tabla 
+    // del carrito donde estan los botones de acciones y ademas
+    // se le agregan el maanejador de evento.
     const total = calcularTotal();
 
     
@@ -188,35 +245,42 @@ function mostrarTotal(){
 
     document.querySelector("#finalizarCompra").addEventListener('click', (e)=>{
         e.preventDefault();
-        const nombreUsuario = JSON.parse(localStorage.getItem('cliente'));
-        finalizarCompra(nombreUsuario.nombre);
-        vaciarCarrito();
-        window.location.href = 'http://localhost:3000/ventas';
+        mostrarConfirmarCompra();
     });
 
     document.querySelector("#vaciarCarrito").addEventListener('click', (e)=>{
         e.preventDefault();
         vaciarCarrito();
-        mostrarCarrito();
         irInicio();
     });
 
 }
 
+async function comenzarProcesoDeVenta(){
+    // Se invoca a la funcion finalizar compra para mandar un post a la 
+    // base de datos y por ultimo se redirige a la pagina donde se muestra el
+    // ticket al cliente
+    const nombreUsuario = JSON.parse(localStorage.getItem('cliente'));
+    const idVenta = await finalizarCompra(nombreUsuario.nombre);
+    const carrito = obtenerCarrito();
+    
+    carrito.forEach(async producto => {
+        await registrarVentaConProductos(idVenta, producto.id, producto.cantidad);
+    });
 
-// Mostrar modal al agregar producto
-function mostrarTciketModal() {
+    vaciarCarrito();
+    window.location.href = 'http://localhost:3000/ventas';
+}
+
+
+
+function mostrarConfirmarCompra() {
   // Obtener el modal y mostrarlo
-  const modal = new bootstrap.Modal(document.getElementById('modalTicket'));
+  const modal = new bootstrap.Modal(document.getElementById('modalConfrimarCompra'));
   modal.show();
 }
 
 
-function hacerPDF(){
-    alert("Haciendo PDF");
-}
 
-function irInicio(){
-    window.location.href = 'http://localhost:3000/bienvenida';
-}
+
 
