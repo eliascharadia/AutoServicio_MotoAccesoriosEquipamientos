@@ -1,9 +1,10 @@
-const Usuario = require("../models/usuarios")
+const Usuario = require("../models/usuario_mysql")
 
 const getController = async (request, response) => {
     const usuarios = await Usuario.obtenerTodos();
+    const scripts = [{src:"../javascripts/varios.js"}, {src:"../javascripts/manejoLogin.js"}];
 
-    response.render('usuarios', {users: JSON.stringify(usuarios)});
+    response.render('login', { scripts: scripts, users: JSON.stringify(usuarios)});
 
 };
 

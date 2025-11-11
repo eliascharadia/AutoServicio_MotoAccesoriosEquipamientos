@@ -1,0 +1,86 @@
+
+<%- include('./layout/header') %>
+    <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom" data-bs-theme="dark">
+        <div class="container"> 
+            <img src="/fotos/MotoShopLogo.png" height="24" class="d-inline-block align-text-top">
+            <a class="navbar-brand d-md-none" href="#"> 
+                <svg class="bi" width="24" height="24" aria-hidden="true">
+                    <use xlink:href="#aperture">
+                    </use>
+                </svg>MotoShop
+            </a> 
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas" aria-label="Toggle navigation"> 
+                <span class="navbar-toggler-icon"></span> 
+            </button> 
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel"> 
+                <div class="offcanvas-header"> 
+                    <h5 class="offcanvas-title" id="offcanvasLabel">MotoShop</h5> 
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button> 
+                </div> 
+                <div class="offcanvas-body"> 
+                    <ul class="navbar-nav flex-grow-1 justify-content-between"> 
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">MA</a>
+                        </li> 
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">MotoShop</a>
+                        </li> 
+                        <li class="nav-item">
+                            <a class="nav-link" href="http://localhost:3000/bienvenida">Inicio</a>
+                        </li> <li class="nav-item">
+                            <a class="nav-link" href="#">Productos</a>
+                        </li>  
+                    </ul> 
+                </div> 
+            </div> 
+        </div> 
+    </nav>
+   
+   <div class="container">
+        <% if(usuario) { %>
+
+        <p> 👋 Hola, <%= usuario.email %></p>
+        <p> <a href="/admin/logout">Cerrar sesion</a> </p>
+
+    <% } %>
+        <br>
+    <table class="table table-hover">
+        <tr>
+            <th>CÓDIGO</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Tipo</th><th>Stock</th><th>Imagen</th><th>ACCIONES</th>
+        </tr>
+        <% if(prod_obj_array.length < 1){ %>
+            <tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+        <% }
+            else {
+
+            for (let index = 0; index < prod_obj_array.length; index++) {
+                const dato = prod_obj_array[index];
+                if(dato == null){
+                    continue;
+                } %>
+
+            <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
+                <td><%= dato.tipo %></td><td><%= dato.stock %></td>
+                <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
+                <td><button type="button" class="btn btn-info" id="" 
+                        data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
+                        <span class="bi bi-pencil"></span>
+                    </button>
+                    <button type="button" class="btn btn-danger" id="" 
+                        data-codigo='<%= dato.codigo %>' name="btnEliminar">
+                        <span class="bi bi-x-circle"></span>
+                    </button>
+                </td></tr>
+        <%      }  
+            } %>
+    </table>
+    <br>
+    <button id="btnAgregarProducto" class="btn btn-info">Agregar nuevo producto</button>
+</div>
+<footer>
+        <p>&copy; 2025 MotoShop. Todos los derechos reservados.</p>
+        <p>Desarrollado por: Leandro Marecos y Elías Charadía</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

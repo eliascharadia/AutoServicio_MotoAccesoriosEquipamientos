@@ -19,7 +19,6 @@ class Producto {
             await UsuarioORM.create(
                 {
                     codigo: obj_usuario.id,
-                    nombre: obj_usuario.nombre,
                     password: obj_usuario.password
                 }
             );
