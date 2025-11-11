@@ -2,12 +2,11 @@ const Usuario = require ("../models/usuario_orm");
 
 const bcrypt = require("bcrypt");// para encriptar clave de usuario nuevo
 
-const scripts = [{src:"../javascripts/varios.js"}];
-
 //llamar a la vista de login
 exports.mostrarLogin = async (request, response)=>{
 
     const titulo = "LOGIN";
+    const scripts = [{src:"../javascripts/varios.js"}, {src:"../javascripts/manejoLogin.js"}];
 
     response.render("login", {scripts:scripts, titulo:titulo, error:null});
 };
@@ -15,11 +14,14 @@ exports.mostrarLogin = async (request, response)=>{
 exports.mostrarRegistro = async (request, response)=>{
 
     const titulo = "REGISTRO";
+    const scripts = [{src:"../javascripts/varios.js"}];
 
     response.render("registro", {scripts:scripts, titulo:titulo, error:null});
 };
 
 exports.registrar = async (request, response)=>{
+
+    const scripts = [{src:"../javascripts/varios.js"}];
 
     try {
         
@@ -44,6 +46,8 @@ exports.registrar = async (request, response)=>{
 };
 
 exports.login = async (request, response)=>{
+
+    const scripts = [{src:"../javascripts/varios.js"}];
 
     try {
         
