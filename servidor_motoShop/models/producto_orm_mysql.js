@@ -31,6 +31,10 @@ const ProductoModel = sequelize.define("Producto", {
     stock: {
         type: DataTypes.INTEGER,
         allowNull: false
+    },
+    activo: {
+        type: DataTypes.TINYINT,
+        allowNull: false
     }
 
 },
