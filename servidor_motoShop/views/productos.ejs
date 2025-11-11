@@ -52,16 +52,15 @@
         <div id="carouselCascos" class="carousel slide">
             <div class="carousel-inner">
                 <h2>Cascos</h2>
-                <% const cascos = productos.filter(producto => producto.tipo == "casco");
+                <% const cascos = productos.filter(producto => producto.tipo == "casco" && producto.activo);
                 for (let i = 0; i < cascos.length; i += 3) { %>
                 <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
                     <div class="row">
                     <% for (let j = i; j < i + 3 && j < cascos.length; j++) {
-                        const casco = cascos[j];
-                        if (casco.activo) { %>
+                        const casco = cascos[j]; %>
                             <div class="col-md-4 mb-3" id="contenidoCarousel">
                                 <img src="<%= casco.path %>" class="d-block w-100" style="width: 50px; height: 300px;"   alt="<%= casco.nombre %>">
-                                <h5 class="mt-3"><%= casco.nombre %></h5>
+                                <h5 class="mt-3 nombreCasco"><%= casco.nombre %></h5>
                                 <p class="mt-3 descripcion"><%= casco.descripcion %></p>
                                 <p class="mt-3">Precio: $ <%= casco.precio %></p>
                                 <button class="btn btn-dark mt-5" data-obj='<%= JSON.stringify(casco) %>' name="AgregarCarrito">Agregar al carrito</button>
@@ -71,8 +70,8 @@
                                     <p class="text-success">¡En stock!</p>
                                 <% } %>
                             </div>
-                    <%    }
-                     } %>
+                     
+                    <% } %>
                     </div>
                 </div>
                 <% } %>
@@ -91,16 +90,15 @@
         <div id="carouselIndu" class="carousel slide">
             <div class="carousel-inner">
                 <h2>Indumentaria</h2>
-                <% const indumentaria = productos.filter(producto => producto.tipo == "indumentaria");
+                <% const indumentaria = productos.filter(producto => producto.tipo == "indumentaria" && producto.activo);
                 for (let i = 0; i < indumentaria.length; i += 3) { %>
                 <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
                     <div class="row">
                     <% for (let j = i; j < i + 3 && j < indumentaria.length; j++) {
-                        const indu = indumentaria[j]; 
-                        if (indu.activo) { %>
+                        const indu = indumentaria[j];%>
                             <div class="col-md-4 mb-3" id="contenidoCarousel">
                                 <img src="<%= indu.path %>" class="d-block w-100" style="width: 50px; height: 300px;" alt="<%= indu.nombre %>">
-                                <h5 class="mt-3"><%= indu.nombre %></h5>
+                                <h5 class="mt-3 nombreIndu"><%= indu.nombre %></h5>
                                 <p class="mt-3 descripcion"><%= indu.descripcion %></p>
                                 <p class="mt-3">Precio: $ <%= indu.precio %></p>
                                 <button class="btn btn-dark mt-3" data-obj='<%= JSON.stringify(indu) %>' name="AgregarCarrito">Agregar al carrito</button>
@@ -110,8 +108,8 @@
                                 <p class="text-success">¡En stock!</p>
                                 <% } %>
                             </div>
-                    <%  }
-                     } %>
+                    
+                    <%  } %>
                     </div>
                 </div>
                 <% } %>
