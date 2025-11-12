@@ -1,4 +1,4 @@
-const { VentaModel, ProductoModel } = require("./relaciones");
+const { VentaModel, ProductoModel, ClienteModel } = require("./relaciones");
 
 
 class Venta {
@@ -98,6 +98,26 @@ class Venta {
 
         return rta;
     }
+
+    static async obtenerVentasConProductosClientes(id){
+        let rta = true;
+        try {
+          return await VentaModel.findByPk(id, {
+          include: [
+                { model: ClienteModel, as: "cliente" },
+                { model: ProductoModel, as: "Productos", through: { attributes: ["cantidad"] } }
+            ]
+            });
+        
+            
+        } catch (error) {
+
+            console.log("Error al encontrar venta: " + error.message);
+            rta = false;
+        }
+
+        return rta;
+    }    
 }
 
 module.exports = Venta;
