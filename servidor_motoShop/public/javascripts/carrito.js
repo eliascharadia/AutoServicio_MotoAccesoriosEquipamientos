@@ -172,11 +172,11 @@ function guardarCarrito(carrito) {
  * @returns La función `finalizarCompra` devuelve el `id` de la venta creada.
  */
 
-async function finalizarCompra(nombreUsuario) {
+async function finalizarCompra(id) {
     const total = calcularTotal();
 
     const body = {
-        nombreUsuario: nombreUsuario,
+        clienteId: id,
         total: total
     };
 
@@ -186,15 +186,20 @@ async function finalizarCompra(nombreUsuario) {
         body: JSON.stringify(body)
     };
 
-    const res = await manejadorFetch(URL_API + 'ventas', opciones);
-    const data = await res.json();
+    try {
+        const res = await manejadorFetch(URL_API + 'ventas', opciones);
+        const data = await res.json();
 
-    if (res.ok) {
-        console.log("✅ Venta creada:", data);
-    } else {
-        console.error("❌ Error al crear venta:", data);
+        if (res.ok) {
+            console.log("✅ Venta creada:", data);
+        } else {
+            console.error("❌ Error al crear venta:", data);
+        }
+        return data.data.id;
+        
+    } catch (error) {
+        console.log(error.message);
     }
-    return data.data.id;
 }
 
 
@@ -271,8 +276,9 @@ async function comenzarProcesoDeVenta(){
     // Se invoca a la funcion finalizar compra para mandar un post a la 
     // base de datos y por ultimo se redirige a la pagina donde se muestra el
     // ticket al cliente
-    const nombreUsuario = JSON.parse(localStorage.getItem('cliente'));
-    const idVenta = await finalizarCompra(nombreUsuario.nombre);
+    const clienteRegistrado = await obtenerCliente();
+    const idVenta = await finalizarCompra(clienteRegistrado.id );
+    
     const carrito = obtenerCarrito();
     
     carrito.forEach(async producto => {
@@ -289,6 +295,36 @@ function mostrarConfirmarCompra() {
   // Obtener el modal y mostrarlo
   const modal = new bootstrap.Modal(document.getElementById('modalConfrimarCompra'));
   modal.show();
+}
+
+
+async function obtenerCliente() {
+    const nombreCliente = JSON.parse(localStorage.getItem('cliente'));
+    const obj = {
+        nombreCliente: nombreCliente.nombre
+    }
+
+    const opciones = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj)
+    };
+
+    try {
+
+        const res = await manejadorFetch(URL_API + `bienvenida/verificandoCliente`, opciones);
+        const data = await res.json();
+        if (data.exito) {
+            console.log("✅ Venta con productos creada:", data);
+            
+        } else {
+            console.error("❌ Error al crear venta:", data);
+        }
+
+        return data.data
+    }catch(error){
+        console.log(error.message);
+    }
 }
 
 
