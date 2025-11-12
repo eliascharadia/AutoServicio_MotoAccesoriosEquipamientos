@@ -44,26 +44,56 @@ async function obtenerUltimaVenta(){
 
 async function mostrarTicket() {
 
-  const idVenta = await obtenerUltimaVenta();
+  const dataVenta = await obtenerUltimaVenta();
+  const dataCliente = await obtenerClientePorID(dataVenta.clienteId)
+  
   const opciones = {
     method: "GET",
     headers: { 'Content-Type': 'application/json' }
   }
 
   try {
-    const res = await manejadorFetch(URL_API + `ventas/ventaConProductos/${idVenta.id}`, opciones);
+    const res = await manejadorFetch(URL_API + `ventas/ventaConProductos/${dataVenta.id}`, opciones);
     const data = await res.json();
-    const venta = data.data;
-    armarModal(venta);
-    if (res.ok) {
-        console.log("✅ Venta creada:", data);
+    const ventaConProductos = data.data;
+    if (data.exito) {
+      console.log("✅ Venta con productos relacionados obtenida exitosamente:", data);
+      armarModal(ventaConProductos, dataCliente.nombreUsuario);
     } else {
-        console.error("❌ Error al crear venta:", data);
+      console.error("❌ Error al obtener prodcutos con ventas:", data);
     }
+
     
   } catch (error) {
     console.log(error);
   }    
+}
+
+async function obtenerClientePorID(id) {
+    const obj = {
+        idCliente: id
+    }
+
+    const opciones = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj)
+    };
+
+    try {
+
+        const res = await manejadorFetch(URL_API + `bienvenida/clientePorID`, opciones);
+        const data = await res.json();
+        if (data.exito) {
+            console.log("✅ Venta con productos creada:", data);
+            
+        } else {
+            console.error("❌ Error al crear venta:", data);
+        }
+        return data.data
+    }catch(error){
+        console.log(error.message);
+    }
 }
 
 
@@ -73,8 +103,8 @@ async function mostrarTicket() {
  * @param venta - El parámetro `venta` en la función `armarModal` representa un objeto
  * que contiene la información de una transacción de venta.
  */
-async function armarModal(venta) {
-
+async function armarModal(venta, nombreCliente) {
+  console.log(venta.fecha);
   const contenedor = document.getElementById("detalle-productos");
     contenedor.innerHTML = venta.Productos.map(p => `
       <div class="d-flex justify-content-between border-bottom mb-2">
@@ -84,9 +114,9 @@ async function armarModal(venta) {
     `).join("");
 
     document.getElementById("total-ticket").textContent = `$${venta.total}`;
-    document.getElementById("nombreCliente-ticket").textContent = venta.nombreUsuario;
+    document.getElementById("nombreCliente-ticket").textContent = nombreCliente;
     document.getElementById("numeroOrden-ticket").textContent = `000${venta.id}`;
-    document.getElementById("fecha-ticket").textContent = new Date(venta.fecha).toLocaleString();
+    document.getElementById("fecha-ticket").textContent = new Date(venta.fecha).toLocaleDateString("es-AR");
 
     const modal = new bootstrap.Modal(document.getElementById("modalTicket"));
     modal.show();
