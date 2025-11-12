@@ -7,7 +7,7 @@ const VentaModel = sequelize.define("Venta", {
         primaryKey: true,
         autoIncrement: true
     },
-    nombreUsuario: {
+    clienteId: {
         type: DataTypes.INTEGER,
         allowNull: false
     },

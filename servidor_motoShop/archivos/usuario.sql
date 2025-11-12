@@ -21,7 +21,7 @@ SET time_zone = "+00:00";
 -- Base de datos: `motoshop`
 --
 CREATE DATABASE IF NOT EXISTS `motoshop` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
-USE `usuarios`;
+USE `motoshop`;
 
 -- --------------------------------------------------------
 

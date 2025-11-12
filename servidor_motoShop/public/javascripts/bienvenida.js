@@ -7,9 +7,14 @@ document.addEventListener('DOMContentLoaded', function() {
          window.location.href = 'http://localhost:3000/admin/login';
     });
     
-    bienvenidaForm.addEventListener('submit', function(e) {
+    bienvenidaForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         guardarNombreCliente();
+        const cliente = await obtenerCliente();
+        
+        if ( ! cliente.exito ){
+            registrarCliente();
+        }
         window.location.href = 'http://localhost:3000/productos';
     });
     
@@ -24,4 +29,62 @@ function guardarNombreCliente() {
         nombre: nombreCliente
     }
     localStorage.setItem('cliente', JSON.stringify(obj)); 
+}
+
+async function registrarCliente() {
+    const nombreCliente = document.querySelector("#nombreCliente").value;
+    const obj = {
+        nombreUsuario: nombreCliente
+    }
+
+    const opciones = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj)
+    };
+
+    try {
+
+        const res = await manejadorFetch(URL_API + `bienvenida`, opciones);
+        const data = await res.json();
+
+        if (res.exito) {
+            console.log("✅ Venta con productos creada:", data);
+        } else {
+            console.error("❌ Error al crear venta:", data);
+        }
+    }catch(error){
+        console.log(error.message);
+    }
+}
+
+
+async function obtenerCliente() {
+    const nombreCliente = document.querySelector("#nombreCliente").value;
+    const obj = {
+        nombreCliente: nombreCliente
+    }
+
+    const opciones = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj)
+    };
+
+    try {
+
+        const res = await manejadorFetch(URL_API + `bienvenida/verificandoCliente`, opciones);
+        const data = await res.json();
+
+        if (data.exito) {
+            console.log("✅ Venta con productos creada:", data);
+            
+        } else {
+            console.error("❌ Error al crear venta:", data);
+        }
+
+        return data;
+    }catch(error){
+        console.log(error.message);
+    }
 }

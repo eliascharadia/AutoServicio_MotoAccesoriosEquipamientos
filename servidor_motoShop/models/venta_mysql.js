@@ -11,10 +11,9 @@ class Venta {
     // Agregar una nueva venta
     static async agregar(obj_venta) {
         let rta = true;
-
         try {
             return await VentaModel.create({
-                nombreUsuario: obj_venta.nombreUsuario,
+                clienteId: obj_venta.clienteId,
                 fecha: obj_venta.fecha || new Date(),
                 total: obj_venta.total
             });
@@ -82,13 +81,14 @@ class Venta {
     static async obtenerVentasConProductos(id){
         let rta = true;
         try {
-          const venta = await VentaModel.findByPk(id, {
+          return await VentaModel.findByPk(id, {
           include: {
             model: ProductoModel,
+            as: "Productos",
             through: { attributes: ["cantidad"] } // Trae también la cantidad desde la tabla intermedia
           }
         });
-        return venta;
+        
             
         } catch (error) {
 
