@@ -1,0 +1,7 @@
+USE `motoshop`;
+
+CREATE TABLE clientes (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  nombreUsuario VARCHAR(50) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
