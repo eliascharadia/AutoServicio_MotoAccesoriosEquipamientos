@@ -122,6 +122,7 @@ async function armarModal(venta, nombreCliente) {
     modal.show();
 }
 
-function hacerPDF(){
-    alert("Haciendo PDF");
+async function hacerPDF(){
+  const idVenta = await obtenerUltimaVenta();
+  window.open(`http://localhost:3000/ventas/ticket/${idVenta.id}`, "_blank");
 }
