@@ -92,7 +92,7 @@ body {
 .table-hover {
     background: white;
     border-radius: var(--border-radius);
-    overflow: hidden;
+    /* overflow: hidden; */
     box-shadow: var(--box-shadow);
     animation: fadeInUp 0.6s ease;
 }
@@ -108,10 +108,53 @@ body {
     }
 }
 
-.table thead tr {
+h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-align: center;
+  color: #000000;
+  margin: 2rem 0 1rem 0;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Línea decorativa debajo del texto */
+h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 20%;
+  height: 3px;
+  background: linear-gradient(90deg, #222725, #899878);
+  border-radius: 2px;
+}
+
+.tabla-scroll {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+}
+
+/* Mantiene las cabeceras visibles */
+.tabla-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+  z-index: 2;
+}
+
+/* .table thead tr {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-}
+} */
 
 .table thead th {
     padding: 1rem;
