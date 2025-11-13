@@ -17,11 +17,11 @@ const {verificarSession} = require("../../middlewares/verificar");
 
 ruta_dashboard.get('/', verificarSession ,getController);
 
-// ruta_dashboard.get('/nuevo', getNewPhotoController);
+ruta_dashboard.get('/nuevo', getNewPhotoController);
 
 // ruta_dashboard.get('/:codigo', getOnePhotoController);
 
-// ruta_dashboard.post("/", upload.single("foto"), postController);
+ruta_dashboard.post("/", upload.single("foto"), postController);
 
 // ruta_dashboard.put("/", upload.single("foto"), putPhotoController);
 
