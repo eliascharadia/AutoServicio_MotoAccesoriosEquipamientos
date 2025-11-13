@@ -42,42 +42,92 @@
         <p> 👋 Hola, <%= usuario.email %></p>
         <p> <a href="/admin/logout">Cerrar sesion</a> </p>
 
-    <% } %>
+        <% } %>
         <br>
-    <table class="table table-hover">
-        <tr>
-            <th>CÓDIGO</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Tipo</th><th>Stock</th><th>Imagen</th><th>ACCIONES</th>
-        </tr>
-        <% if(prod_obj_array.length < 1){ %>
-            <tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
-        <% }
-            else {
+    
+        <h2>CASCOS</h2>
+        <div class="tabla-scroll">
+                <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>CÓDIGO</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Tipo</th><th>Stock</th><th>Imagen</th><th>ACCIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <% const cascos = prod_obj_array.filter(producto => producto.tipo == "casco");
+                        if(cascos.length < 1){ %>
+                            <tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+                        <% }
+                            else {
+                
+                            for (let index = 0; index < cascos.length; index++) {
+                                const dato = cascos[index];
+                                if(dato == null){
+                                    continue;
+                                } %>
+                
+                                <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
+                                    <td><%= dato.tipo %></td><td><%= dato.stock %></td>
+                                    <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
+                                    <td><button type="button" class="btn btn-info" id="" 
+                                            data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
+                                            <span class="bi bi-pencil"></span>
+                                        </button>
+                                        <button type="button" class="btn btn-danger" id="" 
+                                            data-codigo='<%= dato.codigo %>' name="btnEliminar">
+                                            <span class="bi bi-x-circle"></span>
+                                        </button>
+                                    </td></tr>
+                            
+                        <%      }  
+                            } %>
+                    </tbody>
+                </table>
+        </div>
+        <br>
+        <h2>INDUMENTRARIA</h2>
+        <div class="tabla-scroll">
+            <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>CÓDIGO</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Tipo</th><th>Stock</th><th>Imagen</th><th>ACCIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <% const indu = prod_obj_array.filter(producto => producto.tipo == "indumentaria");
+                        if(indu.length < 1){ %>
+                            <tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+                        <% }
+                            else {
+                
+                            for (let index = 0; index < indu.length; index++) {
+                                const dato = indu[index];
+                                if(dato == null){
+                                    continue;
+                                } %>
+                
+                                <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
+                                    <td><%= dato.tipo %></td><td><%= dato.stock %></td>
+                                    <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
+                                    <td><button type="button" class="btn btn-info" id="" 
+                                            data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
+                                            <span class="bi bi-pencil"></span>
+                                        </button>
+                                        <button type="button" class="btn btn-danger" id="" 
+                                            data-codigo='<%= dato.codigo %>' name="btnEliminar">
+                                            <span class="bi bi-x-circle"></span>
+                                        </button>
+                                    </td></tr>
+                            
+                        <%      }  
+                            } %>
+                    </tbody>
+            </table>
 
-            for (let index = 0; index < prod_obj_array.length; index++) {
-                const dato = prod_obj_array[index];
-                if(dato == null){
-                    continue;
-                } %>
-
-            <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
-                <td><%= dato.tipo %></td><td><%= dato.stock %></td>
-                <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
-                <td><button type="button" class="btn btn-info" id="" 
-                        data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
-                        <span class="bi bi-pencil"></span>
-                    </button>
-                    <button type="button" class="btn btn-danger" id="" 
-                        data-codigo='<%= dato.codigo %>' name="btnEliminar">
-                        <span class="bi bi-x-circle"></span>
-                    </button>
-                </td></tr>
-        <%      }  
-            } %>
-    </table>
-    <br>
-    <button id="btnAgregarProducto" class="btn btn-info">Agregar nuevo producto</button>
-</div>
-<footer>
+        </div>
+        <button id="btnAgregarProducto" class="btn btn-info">Agregar nuevo producto</button>
+    </div>
+    <footer>
         <p>&copy; 2025 MotoShop. Todos los derechos reservados.</p>
         <p>Desarrollado por: Leandro Marecos y Elías Charadía</p>
     </footer>
