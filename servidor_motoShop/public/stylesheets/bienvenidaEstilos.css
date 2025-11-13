@@ -11,7 +11,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: linear-gradient(135deg, #222725 0%, #899878 100%);
+  background: linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
 }
 
 main{
@@ -28,6 +28,51 @@ h1{
   color: #F7F7F2;
   border-radius: 10px;
   padding: 10px;
+}
+
+.formulario{
+    background-color: #1d293d;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#continuarCliente{
+  background-color: #f54900; /* naranja fuerte */
+  border-color: #f54900;
+  color: #F7F7F2;
+}
+
+#ingresarAdmin{
+    border-color: #f54900;
+    color: #f54900;
+}
+
+#continuarCliente:hover, #ingresarAdmin:hover  {
+  background-color: #9e3001;
+  border-color: #9e3001;
+  color: #F7F7F2;
+}
+
+.form-control:focus {
+  border-color: #ff6600 !important; /* naranja */
+  box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25) !important;
+}
+
+
+.transparent-input {
+  background-color: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.4); /* borde blanco semitransparente */
+  color: white;
+}
+
+.transparent-input:focus {
+  background-color: transparent !important;
+  border-color: #ff6600; /* cambia a naranja al enfocar */
+  box-shadow: 0 0 5px rgba(255, 102, 0, 0.4);
+  color: white;
+}
+
+.form-floating label {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 

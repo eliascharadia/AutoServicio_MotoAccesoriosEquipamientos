@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.location.href = 'http://localhost:3000/productos';
     });
     
-
+    cambiarTema();
 });
 
 
@@ -87,4 +87,23 @@ async function obtenerCliente() {
     }catch(error){
         console.log(error.message);
     }
+}
+
+
+
+function cambiarTema(){
+    const botonTema = document.getElementById("alternarTema");
+
+    // Ver si hay un tema guardado en localStorage
+    const temaGuardado = localStorage.getItem("tema");
+    if (temaGuardado === "oscuro") {
+        document.body.classList.add("dark-mode");
+    }
+
+    // Alternar tema al hacer clic
+    botonTema.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        const esOscuro = document.body.classList.contains("dark-mode");
+        localStorage.setItem("tema", esOscuro ? "oscuro" : "claro");
+    });
 }

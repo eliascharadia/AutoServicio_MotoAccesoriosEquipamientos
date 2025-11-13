@@ -2,6 +2,8 @@ const URL_API = "http://localhost:3000/";
 
 function irInicio(){
     window.location.href = 'http://localhost:3000/bienvenida';
+    localStorage.removeItem('carrito');
+    localStorage.removeItem('cliente');
 }
 
 const manejadorFetch = async (url, options) => {

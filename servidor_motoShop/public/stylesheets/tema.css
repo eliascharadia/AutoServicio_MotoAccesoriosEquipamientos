@@ -1,0 +1,28 @@
+/* Tema claro (por defecto) */
+body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Tema oscuro */
+body.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Ejemplo: navbar y botones */
+.navbar {
+  background-color: #f8f9fa;
+}
+body.dark-mode .navbar {
+  background-color: #222;
+}
+
+.btn {
+  background-color: #007bff;
+  color: white;
+}
+body.dark-mode .btn {
+  background-color: #444;
+  color: #f1f1f1;
+}
