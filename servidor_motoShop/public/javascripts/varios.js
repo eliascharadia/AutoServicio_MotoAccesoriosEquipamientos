@@ -1,8 +1,16 @@
 const URL_API = "http://localhost:3000/"; 
 
 function irInicio(){
-    window.location.href = 'http://localhost:3000/bienvenida';
+    vaciarCarrito();
+    window.location.href = 'http://localhost:3000/bienvenida/logout';
 }
+
+// Vaciar carrito
+function vaciarCarrito() {
+    localStorage.removeItem('carrito');
+    localStorage.removeItem('cliente');
+}
+
 
 const manejadorFetch = async (url, options) => {
     return await fetch(url, options)
