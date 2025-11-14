@@ -28,12 +28,13 @@ const postController = async (request, response)=>{
 
         const file = request.file;
         const obj = JSON.parse(request.body.obj_producto);
+        console.log(JSON.stringify(file) + request.body.obj_producto)
         
-        if(await productoModel.agregar(obj, file)) {
-            estado = 201;
-            obj_resp.exito = true;
-            obj_resp.mensaje = "Producto agregado."
-        }
+        // if(await productoModel.agregar(obj, file)) {
+        //     estado = 201;
+        //     obj_resp.exito = true;
+        //     obj_resp.mensaje = "Producto agregado."
+        // }
 
     } catch (err) {
         estado = 500;

@@ -11,12 +11,13 @@ const upload = multer({// donde se van a guardar los archivos fisicamente
 
 
 const { postController, getController, putController, deleteController, getCarritoController } = require('../controllers/controller_bd_mysql');
+const {verificarCliente} = require("../middlewares/verificar");
 
 
 
-rutaProductos.get('/', getController);
+rutaProductos.get('/', verificarCliente,getController);
 
-rutaProductos.get('/carrito', getCarritoController);
+rutaProductos.get('/carrito',verificarCliente, getCarritoController);
 
 
 

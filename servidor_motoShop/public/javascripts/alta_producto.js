@@ -1,6 +1,10 @@
 window.addEventListener("load", () => {
 
-    document.getElementById("btnForm").addEventListener("click", agregarProductoFoto);
+    document.getElementById("btnForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        agregarProductoFoto();
+    });
+
 
 });
 
@@ -19,8 +23,7 @@ async function agregarProductoFoto() {
         "precio" : precio,
         "tipo": tipo,
         "stock": stock
-    };
-    
+    };    
 
     let form = new FormData();
     form.append('foto', foto.files[0]);
@@ -39,7 +42,7 @@ async function agregarProductoFoto() {
         
         console.log("Agregar: ", resCadena);
         
-        // window.location.href = URL_API + "productos_fotos";
+        window.location.href = URL_API + "admin/dashboard";
 
     } catch (err) {
     
