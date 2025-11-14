@@ -18,21 +18,32 @@ class Producto {
 
         try {
 
-            let extension = mime.extension(file.mimetype);
-            let path = file.destination + obj_producto.codigo + "." + extension;
-
-            obj_producto.path = path.split("public/")[1];
-
-            fs.renameSync(file.path, path);
-
-            await ProductoORM.create(
+            const nuevoProducto = await ProductoORM.create(
                 {
-                    codigo: obj_producto.codigo,
-                    marca: obj_producto.marca,
-                    precio: obj_producto.precio,
-                    path: obj_producto.path
+                    nombre : obj_producto.nombre,
+                    descripcion : obj_producto.descripcion,
+                    precio : obj_producto.precio,
+                    path: obj_producto.path,
+                    tipo: obj_producto.tipo,
+                    stock: obj_producto.stock,
+                    activo: 1
                 }
             );
+
+            
+            const codigo = nuevoProducto.codigo; 
+
+            
+            const extension = mime.extension(file.mimetype);
+            const path = file.destination + codigo + "." + extension;
+
+            
+            fs.renameSync(file.path, path);
+
+            nuevoProducto.path = path.split("public/")[1];
+            await nuevoProducto.save();
+
+            return true;
         }
         catch(err){
             console.log(err.message);
