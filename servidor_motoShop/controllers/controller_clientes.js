@@ -19,7 +19,7 @@ const controllerRegistrarCliente = async (request, response)=>{
           estado = 201;
           obj_resp.exito = true;
           obj_resp.mensaje = "Se ha registrado al cliente exitosamente.";
-          obj_resp.data = { id: nuevoCliente.id }; // ✅ devolvemos el id
+          obj_resp.data = { id: nuevoCliente.id, nombreUsuario: nuevoCliente.nombreUsuario }; // ✅ devolvemos el id
         } else {
           obj_resp.mensaje = "No se pudo crear la venta.";
         }
@@ -98,4 +98,26 @@ const controllerObtenerClientePorID = async (request, response)=>{
     }
 }
 
-module.exports = {controllerRegistrarCliente, controllerObtenerClientePorNombre, controllerObtenerClientePorID}
+const controllerCrearSesionCliente = async (request, response)=>{
+
+    try {
+        
+        const { nombreUsuario } = request.body;
+
+        const cliente = await ClienteModel.obtenerPorNombre( nombreUsuario );
+
+        
+
+        request.session.cliente = {
+                                    id: cliente.id,
+                                    nombreUsuario: cliente.nombreUsuario
+                                };
+
+        return response.json({ ok: true, redirect: "http://localhost:3000/productos" });
+
+    } catch (error) {
+        console.log(error.message);
+    }
+};
+
+module.exports = {controllerRegistrarCliente, controllerObtenerClientePorNombre, controllerObtenerClientePorID, controllerCrearSesionCliente}
