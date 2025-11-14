@@ -140,11 +140,6 @@ function eliminarDelCarrito(idProducto) {
 }
 
 
-// Vaciar carrito
-function vaciarCarrito() {
-    localStorage.removeItem('carrito');
-    localStorage.removeItem('cliente');
-}
 
 
 // Calcular total
@@ -266,7 +261,6 @@ function mostrarTotal(){
 
     document.querySelector("#vaciarCarrito").addEventListener('click', (e)=>{
         e.preventDefault();
-        vaciarCarrito();
         irInicio();
     });
 
