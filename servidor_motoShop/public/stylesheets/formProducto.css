@@ -1,0 +1,44 @@
+#divFrm {
+  max-width: 500px;
+  margin: 20px auto;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+#frm input[type="text"],
+#frm input[type="number"],
+#frm select,
+#frm textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#frm textarea {
+  resize: vertical;
+}
+
+#frm .checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.MiBotonUTN {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.MiBotonUTN:hover {
+  background-color: #0056b3;
+}
