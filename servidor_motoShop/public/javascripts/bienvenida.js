@@ -1,5 +1,7 @@
 
 document.addEventListener('DOMContentLoaded', function() {
+    localStorage.removeItem('carrito');
+    localStorage.removeItem('cliente');
     const bienvenidaForm = document.getElementById('bienvenida-form');
     
     document.getElementById('ingresarAdmin').addEventListener('click', function(e) {
@@ -10,18 +12,44 @@ document.addEventListener('DOMContentLoaded', function() {
     bienvenidaForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         guardarNombreCliente();
-        const cliente = await obtenerCliente();
+        let cliente = await obtenerCliente();
         
         if ( ! cliente.exito ){
-            registrarCliente();
+            cliente = await registrarCliente();
         }
-        window.location.href = 'http://localhost:3000/productos';
+        crearSesionCliente(cliente.data.nombreUsuario);
     });
     
 
 });
 
+async function crearSesionCliente(nombreCliente) {
+    const obj = {
+        nombreUsuario: nombreCliente
+    }
 
+    const opciones = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj)
+    };
+
+
+     try {
+
+        const res = await manejadorFetch(URL_API + `bienvenida/loginCliente`, opciones);
+        const data = await res.json();
+
+        if (data.ok) {
+            window.location.href = data.redirect;
+        } else {
+            console.error("Error:", data.mensaje);
+        }
+
+    }catch(error){
+        console.log(error.message);
+    }
+}
 
 function guardarNombreCliente() {
     const nombreCliente = document.querySelector("#nombreCliente").value;
@@ -48,10 +76,11 @@ async function registrarCliente() {
         const res = await manejadorFetch(URL_API + `bienvenida`, opciones);
         const data = await res.json();
 
-        if (res.exito) {
-            console.log("✅ Venta con productos creada:", data);
+        if (data.exito) {
+            console.log("✅ Registro de cliente exitoso:", data);
+            return data;
         } else {
-            console.error("❌ Error al crear venta:", data);
+            console.error("❌ Error al crear el registro del cliente:", data);
         }
     }catch(error){
         console.log(error.message);
@@ -77,13 +106,13 @@ async function obtenerCliente() {
         const data = await res.json();
 
         if (data.exito) {
-            console.log("✅ Venta con productos creada:", data);
-            
+            console.log("✅ Se obtuvo al cliente exitosamente.:", data);
+            return data;
         } else {
-            console.error("❌ Error al crear venta:", data);
+            console.error("❌ Error al obtener cliente.:", data);
         }
 
-        return data;
+        // return data;
     }catch(error){
         console.log(error.message);
     }
