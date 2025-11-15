@@ -93,7 +93,7 @@ const getVentaController = async (request, response) =>{
     const scripts = [{src:"../javascripts/varios.js"},
                      {src:"../javascripts/ticket.js"},];
 
-    const styles = "../stylesheets/carritoEstilo.css"
+    const styles = "../stylesheets/ticketEstilo.css"
     
     response.render("ventasticket", {scripts: scripts, estilos: styles, titulo:"Ticket"});
    
