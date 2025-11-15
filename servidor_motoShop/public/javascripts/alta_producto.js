@@ -1,10 +1,19 @@
 window.addEventListener("load", () => {
+     console.log("alta_producto.js cargado correctamente");
 
-    document.getElementById("btnForm").addEventListener("submit", function(e) {
-        e.preventDefault();
-        agregarProductoFoto();
-    });
+    const btnForm = document.getElementById("btnForm");
+    const form = document.getElementById("frm");
 
+    if (btnForm && form) {
+        // MANEJO EL SUBMIT DEL FORMULARIO, NO EL CLICK DEL BOTÓN
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            console.log("Formulario enviado");
+            await agregarProductoFoto();
+        });
+    } else {
+        console.error("No se encontraron elementos del formulario");
+    }
 
 });
 
