@@ -15,8 +15,9 @@ exports.mostrarRegistro = async (request, response)=>{
 
     const titulo = "REGISTRO";
     const scripts = [{src:"../javascripts/varios.js"}];
+    const styles = "../stylesheets/registroEstilos.css";
 
-    response.render("registro", {scripts:scripts, titulo:titulo, error:null});
+    response.render("registro", {scripts:scripts, titulo:titulo, estilos:styles, error:null});
 };
 
 exports.registrar = async (request, response)=>{
