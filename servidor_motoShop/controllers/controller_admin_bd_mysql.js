@@ -12,8 +12,8 @@ const getController = async (request, response)=>{
 
 const getNewPhotoController = async (request, response)=>{
 
-    const scripts = [{src:"../../javascripts/varios.js"}, {src:"../../javascripts/alta_producto.js"}];
-    const styles = "../../stylesheets/formProducto.css";
+    const scripts = [{src:"/javascripts/varios.js"}, {src:"/javascripts/alta_producto.js"}];
+    const styles = "/stylesheets/formProducto.css";
     const un_producto = null;
     
     response.render("formProducto", {scripts: scripts, titulo:"Agregar producto", estilos: styles, un_producto});
@@ -30,11 +30,11 @@ const postController = async (request, response)=>{
         const obj = JSON.parse(request.body.obj_producto);
         console.log(JSON.stringify(file) + request.body.obj_producto)
         
-        // if(await productoModel.agregar(obj, file)) {
-        //     estado = 201;
-        //     obj_resp.exito = true;
-        //     obj_resp.mensaje = "Producto agregado."
-        // }
+        if(await productoModel.agregar(obj, file)) {
+            estado = 201;
+            obj_resp.exito = true;
+            obj_resp.mensaje = "Producto agregado."
+        }
 
     } catch (err) {
         estado = 500;

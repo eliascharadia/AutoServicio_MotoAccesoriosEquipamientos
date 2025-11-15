@@ -6,7 +6,8 @@ const sequelize = require("../libs/db");
 const ProductoModel = sequelize.define("Producto", {
     id: {
         type: DataTypes.INTEGER,
-        primaryKey: true
+        primaryKey: true,
+        autoIncrement: true
     },
     nombre: {
         type: DataTypes.STRING,
