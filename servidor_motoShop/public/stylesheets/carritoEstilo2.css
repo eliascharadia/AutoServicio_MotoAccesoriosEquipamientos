@@ -1,0 +1,175 @@
+/* Fondo general */
+body {
+  background: linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
+  color: #e6edf3;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Contenedor principal del carrito */
+#contenedor-carrito {
+  background-color: #161b22;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.modal-content{
+  background-color: #161b22;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: bold;
+  color: #e6edf3;
+}
+
+.modal-title{
+  color: #f54900;
+}
+
+.modal-content .confirmar{
+  background-color: #f54900;
+  color: #f0f6fc;
+}
+
+.contenido-principal{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 50px;
+  gap: 50px;
+}
+
+
+/* Títulos */
+#contenedor-carrito h3, 
+#contenedor-carrito h5 {
+  color: #f54900;
+  font-weight: bold;
+}
+
+/* Tabla del carrito */
+ 
+.tabla-carrito-wrapper {
+  background: #1e293b; /* azul gris oscuro */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+#tabla-carrito {
+  background: transparent !important;
+  color: #e2e8f0;
+}
+#tabla-carrito th {
+  color: #93c5fd; /* azul claro para el header */
+  border-bottom: 2px solid #334155;
+}
+#tabla-carrito td {
+  vertical-align: middle;
+}
+
+
+#tabla-carrito td, 
+#tabla-carrito th {
+  background: transparent;
+  color: #e2e8f0 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+}
+
+
+#tabla-carrito tbody img{
+    width: 50px;
+    height: 50px;
+}
+
+
+
+/* Input cantidad */
+.input-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Botones + y − */
+.btn-outline-secondary {
+  background-color: #212830;
+  color: #58a6ff;
+  border: 1px solid #30363d;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #58a6ff;
+  color: #0d1117;
+}
+
+/* Input cantidad */
+#counter {
+  background-color: #161b22;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+}
+
+/* Botón eliminar */
+.btnEliminar {
+  background: transparent;
+  border: none;
+  color: #f85149;
+  font-size: 1.3rem;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.btnEliminar:hover {
+  transform: scale(1.2);
+  color: #ff7b72;
+}
+
+/* Sección total */
+.precio-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e6edf3;
+  padding-top: 1rem;
+}
+
+
+
+/* Botones finales */
+#finalizarCompra {
+  background-color: #f54900;;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: background-color 0.3s;
+}
+
+#finalizarCompra:hover {
+  background-color: #9e3001;
+  border-color: #9e3001;
+  color: #F7F7F2;
+}
+
+#vaciarCarrito {
+  background-color: #30363d;
+  color: #f0f6fc;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  transition: background-color 0.3s;
+}
+
+#vaciarCarrito:hover {
+  background-color: #484f58;
+}
+
+
+footer{
+  background: linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
+  text-align: center;
+}

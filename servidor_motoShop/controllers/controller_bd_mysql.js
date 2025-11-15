@@ -7,7 +7,7 @@ const getController = async (request, response)=>{
     const scripts = [{src:"../javascripts/varios.js"},
                      {src:"../javascripts/manejoProductos.js"},];
 
-    const styles = "../stylesheets/productosEstilos.css"
+    const styles = "../stylesheets/productosEstilos2.css"
     const bandera = false;
     response.render("productos", {scripts: scripts, titulo:"Carrusel Productos",estilos: styles, productos : productos});
 };
@@ -17,11 +17,11 @@ const getCarritoController = async (request, response)=>{
 
     
     const scripts = [{src:"../javascripts/varios.js"},
-                     {src:"../javascripts/carrito.js"},];
+                     {src:"../javascripts/carrito2.js"},];
 
-    const styles = "../stylesheets/carritoEstilo.css"
+    const styles = "../stylesheets/carritoEstilo2.css"
     
-    response.render("carrito", {scripts: scripts, estilos: styles, titulo:"Carrito"});             
+    response.render("carrito2", {scripts: scripts, estilos: styles, titulo:"Carrito"});             
 };
 
 
