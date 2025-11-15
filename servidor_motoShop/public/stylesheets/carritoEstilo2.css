@@ -169,7 +169,10 @@ body {
 }
 
 
-footer{
-  background: linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
+footer {
+  background-color: #111827;
+  color: #a1a1aa;
   text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
 }
