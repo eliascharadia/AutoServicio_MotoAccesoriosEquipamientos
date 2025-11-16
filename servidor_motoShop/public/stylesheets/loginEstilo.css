@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1d293d !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar-brand {
+    color: #F7F7F2 !important;
+    font-weight: 600;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ff6600 !important;
+}
+
+.offcanvas {
+    background-color: #1d293d !important;
+}
+
+.offcanvas-title {
+    color: #F7F7F2;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Formulario de login */
+main.form-signin {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    max-width: 450px;
+}
+
+main.form-signin form {
+    width: 100%;
+    background-color: #1d293d;
+    padding: 3rem 2.5rem;
+    border-radius: 15px;
+    box-shadow: 5px 5px 20px 2px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+h1 {
+    color: #F7F7F2;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Form floating inputs */
+.form-floating {
+    margin-bottom: 1rem;
+}
+
+.form-floating .form-control {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 8px;
+}
+
+.form-floating .form-control:focus {
+    background-color: transparent;
+    border-color: #ff6600;
+    box-shadow: 0 0 5px rgba(255, 102, 0, 0.4);
+    color: white;
+}
+
+.form-floating label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-floating .form-control:focus ~ label,
+.form-floating .form-control:not(:placeholder-shown) ~ label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Botones */
+#ingresarUsuario {
+    background-color: #f54900;
+    border-color: #f54900;
+    color: #F7F7F2;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+#ingresarUsuario:hover {
+    background-color: #9e3001;
+    border-color: #9e3001;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#autocompletarUsuario {
+    /* centro el botón */
+    margin: 0 auto;
+    display: block;
+
+     border-color: #f54900;
+     color: #f54900;
+
+    background-color: transparent;
+    /* border: 1px solid #17a2b8; */
+    /* color: #17a2b8; */
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+#autocompletarUsuario:hover {
+    background-color: #9e3001;
+    color: #F7F7F2;
+}
+
+/* Enlace crear cuenta */
+form p {
+    text-align: center;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+form p a {
+    color: #ff6600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+form p a:hover {
+    color: #f54900;
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #F7F7F2;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    main.form-signin form {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
