@@ -74,7 +74,7 @@
                                     <% } else { %>
                                         <td>Inactivo</td>
                                     <% } %>
-                                    <td><button type="button" class="btn btn-info" id="" 
+                                    <td><button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" id="" 
                                             data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
                                             <span class="bi bi-pencil"></span>
                                         </button>
@@ -95,7 +95,7 @@
             <table class="table table-hover">
                     <thead>
                     <tr>
-                        <th>CÓDIGO</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Tipo</th><th>Stock</th><th>Imagen</th><th>ACCIONES</th>
+                        <th>CÓDIGO</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Tipo</th><th>Stock</th><th>Imagen</th><th>Estado</th><th>ACCIONES</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -114,7 +114,12 @@
                                 <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
                                     <td><%= dato.tipo %></td><td><%= dato.stock %></td>
                                     <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
-                                    <td><button type="button" class="btn btn-info" id="" 
+                                    <% if(dato.activo == true){ %>
+                                        <td>Activo</td>
+                                    <% } else { %>
+                                        <td>Inactivo</td>
+                                    <% } %>
+                                    <td><button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" id="" 
                                             data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
                                             <span class="bi bi-pencil"></span>
                                         </button>
