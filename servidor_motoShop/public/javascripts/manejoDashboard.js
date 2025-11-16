@@ -17,6 +17,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    const botonesActivar = document.getElementsByName("btnActivar");
+    botonesActivar.forEach((boton)=>{
+
+        boton.addEventListener("click", ()=>{ 
+            let codigo = boton.getAttribute("data-codigo");
+            activarProducto(codigo);
+        });
+    });
 });
 
 async function eliminarProducto(id) {
@@ -43,5 +51,34 @@ async function eliminarProducto(id) {
     } catch (err) {
     
         fail(err);
+    }
+}
+
+async function activarProducto(id) {
+    // const id = this.getAttribute("data-codigo");
+    
+    if (confirm(`¿Está seguro de que desea reactivar el producto ID ${id}?`)) {
+        
+        const opciones = {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        };
+
+        try {
+            let res = await fetch(`/admin/dashboard/activar/${id}`, opciones);
+            let data = await res.json();
+
+            if (data.exito) {
+                //alert(data.mensaje);
+                window.location.reload(); // Recargar la página para ver el cambio
+            } else {
+                throw new Error(data.mensaje);
+            }
+        } catch (err) {
+            console.error("Error al activar:", err.message);
+            alert("Error al activar el producto.");
+        }
     }
 }
