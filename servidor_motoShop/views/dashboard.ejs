@@ -59,32 +59,41 @@
                             <tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
                         <% }
                             else {
-                
-                            for (let index = 0; index < cascos.length; index++) {
-                                const dato = cascos[index];
-                                if(dato == null){
-                                    continue;
-                                } %>
-                
-                                <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
-                                    <td><%= dato.tipo %></td><td><%= dato.stock %></td>
-                                    <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
-                                    <% if(dato.activo == true){ %>
-                                        <td>Activo</td>
-                                    <% } else { %>
-                                        <td>Inactivo</td>
-                                    <% } %>
-                                    <td><button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" id="" 
-                                            data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
-                                            <span class="bi bi-pencil"></span>
-                                        </button>
-                                        <button type="button" class="btn btn-danger" id="" 
-                                            data-codigo='<%= dato.id %>' name="btnEliminar">
-                                            <span class="bi bi-x-circle"></span>
-                                        </button>
-                                    </td></tr>
-                            
-                        <%      }  
+                                for (let index = 0; index < cascos.length; index++) {
+                                    const dato = cascos[index];
+                                    if(dato == null){
+                                        continue;
+                                    } %>
+                    
+                                    <tr>
+                                        <td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
+                                        <td><%= dato.tipo %></td><td><%= dato.stock %></td>
+                                        <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
+                                        <% if(dato.activo == true){ %>
+                                            <td id="producto-activo">Activo</td>
+                                        <% } else { %>
+                                            <td id="producto-inactivo">Inactivo</td>
+                                        <% } %>
+                                        <td>
+                                            <% if(dato.activo == true) { %>
+                                                <button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" name="btnSeleccionar">
+                                                    <span class="bi bi-pencil"></span>
+                                                </button>
+                                                
+                                                <button type="button" class="btn btn-danger" data-codigo='<%= dato.id %>' name="btnEliminar">
+                                                    <span class="bi bi-x-circle"></span>
+                                                </button>
+                                        <% } else { %>
+                                            <button type="button" class="btn btn-success" data-codigo='<%= dato.id %>' name="btnActivar">
+                                                <span class="bi bi-check-circle"></span> 
+                                            </button>
+                                            <button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" name="btnSeleccionar">
+                                                    <span class="bi bi-pencil"></span>
+                                            </button>
+                                        <% } %>
+                                        </td>
+                                    </tr>
+                                <%}  
                             } %>
                     </tbody>
                 </table>
@@ -115,19 +124,29 @@
                                     <td><%= dato.tipo %></td><td><%= dato.stock %></td>
                                     <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
                                     <% if(dato.activo == true){ %>
-                                        <td>Activo</td>
+                                        <td id="producto-activo">Activo</td>
                                     <% } else { %>
-                                        <td>Inactivo</td>
+                                        <td id="producto-inactivo">Inactivo</td>
                                     <% } %>
-                                    <td><button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" id="" 
-                                            data-obj='<%= JSON.stringify(dato) %>' name="btnSeleccionar">
-                                            <span class="bi bi-pencil"></span>
-                                        </button>
-                                        <button type="button" class="btn btn-danger" id="" 
-                                            data-codigo='<%= dato.id %>' name="btnEliminar">
-                                            <span class="bi bi-x-circle"></span>
-                                        </button>
-                                    </td></tr>
+                                    <td>
+                                        <% if(dato.activo == true) { %>
+                                                <button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" name="btnSeleccionar">
+                                                    <span class="bi bi-pencil"></span>
+                                                </button>
+                                                
+                                                <button type="button" class="btn btn-danger" data-codigo='<%= dato.id %>' name="btnEliminar">
+                                                    <span class="bi bi-x-circle"></span>
+                                                </button>
+                                        <% } else { %>
+                                            <button type="button" class="btn btn-success" data-codigo='<%= dato.id %>' name="btnActivar">
+                                                <span class="bi bi-check-circle"></span> 
+                                            </button>
+                                            <button type="button" class="btn btn-info" onclick="window.location.href='/admin/dashboard/<%= dato.id %>'" name="btnSeleccionar">
+                                                    <span class="bi bi-pencil"></span>
+                                            </button>
+                                        <% } %>
+                                    </td>
+                                </tr>
                             
                         <%      }  
                             } %>
