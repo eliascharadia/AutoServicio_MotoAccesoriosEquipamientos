@@ -128,10 +128,7 @@ class Producto {
 
                 console.log("Producto marcado como inactivo en la base de datos, ID:", obj_producto.id);
 
-                // ! capaz deberia de mover la imagen a otra carpeta de "eliminados" ???
-
             }
-        
         
         }
         catch(err){
@@ -145,6 +142,32 @@ class Producto {
     static async obtenerUno(codigo) { 
 
        return await ProductoORM.findByPk(codigo);
+    }
+
+    static async activar(obj_producto) {
+
+        let rta = true;
+
+        const obj = await Producto.obtenerUno(obj_producto.id);
+
+        try {
+            if (obj) {
+                await ProductoORM.update(
+                    {activo: 1, stock: 1}, // Al activar, también pongo el stock seteado en 1
+                    {
+                        where:{id: obj_producto.id }
+                    }
+                );
+                console.log("Producto reactivado en la base de datos, ID:", obj_producto.id);
+            }
+
+        }
+        catch(err){
+            console.log(err.message);
+            rta = false;
+        }
+
+        return rta;
     }
 }
 

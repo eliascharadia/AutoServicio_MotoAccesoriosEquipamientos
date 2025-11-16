@@ -101,4 +101,23 @@ const putController = async (request, response)=>{
     }
 };
 
-module.exports = {getController, getNewController, postController, getOneController, deleteController, putController};
+const activateController = async (request, response) => {
+
+    let estado = 200;
+    const obj_resp = { "exito": false, "mensaje": "No se pudo activar." };
+    try {
+        const id = request.params.id;
+        if (await productoModel.activar({id: id})) {
+            estado = 201;
+            obj_resp.exito = true;
+            obj_resp.mensaje = "Producto activado.";
+        }
+    } catch (err) {
+        estado = 500;
+        obj_resp.mensaje += err.message;
+    } finally {
+        response.status(estado).json(obj_resp);
+    }
+};
+
+module.exports = {getController, getNewController, postController, getOneController, deleteController, putController, activateController};

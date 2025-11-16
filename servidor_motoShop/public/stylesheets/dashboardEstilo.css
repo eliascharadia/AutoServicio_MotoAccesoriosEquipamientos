@@ -89,6 +89,16 @@ body {
 }
 
 /* Estilos de la tabla */
+
+#producto-inactivo {
+    color: red;
+    font-weight: 600;
+}
+#producto-activo {
+    color: green;
+    font-weight: 600;
+}
+
 .table-hover {
     background: white;
     border-radius: var(--border-radius);
