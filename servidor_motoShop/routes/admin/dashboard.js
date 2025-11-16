@@ -2,7 +2,7 @@ const express = require('express');
 
 const ruta_dashboard = express.Router();
 
-const {getController, postController, putPhotoController, getNewController, getOnePhotoController, deleteController} = require("../../controllers/controller_admin_bd_mysql");
+const {getController, postController, putController, getNewController, getOneController, deleteController} = require("../../controllers/controller_admin_bd_mysql");
 
 const multer = require('multer');
 
@@ -19,11 +19,11 @@ ruta_dashboard.get('/', verificarSession ,getController);
 
 ruta_dashboard.get('/nuevo', verificarSession, getNewController);
 
-// ruta_dashboard.get('/:codigo', getOnePhotoController);
+ruta_dashboard.get('/:id', verificarSession, getOneController);
 
 ruta_dashboard.post("/", verificarSession, upload.single("foto"), postController);
 
-// ruta_dashboard.put("/", upload.single("foto"), putPhotoController);
+ruta_dashboard.put("/", verificarSession, upload.single("foto"), putController);
 
 ruta_dashboard.delete("/:id", verificarSession, deleteController);
 
