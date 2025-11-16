@@ -68,22 +68,35 @@ class Producto {
 
         try {
 
-            let extension = mime.extension(file.mimetype);
-            let path = file.destination + obj_producto.id + "." + extension;
+            let datosActualizar = {
+                nombre: obj_producto.nombre, 
+                descripcion: obj_producto.descripcion,
+                precio: obj_producto.precio, 
+                tipo: obj_producto.tipo,
+                stock: obj_producto.stock
+            };
 
-            obj_producto.path = path.split("public/")[1];
+            // Verificar si se subió un archivo nuevo
+            if (file) {
+                console.log("Procesando nuevo archivo:", file.filename);
+                // MISMA LOGICA de path que en agregar
+                const extension = mime.extension(file.mimetype);
+                const pathCompleto = file.destination + obj_producto.tipo + obj_producto.id + "." + extension;
+                const pathPublico = "/images/" + obj_producto.tipo + obj_producto.id + "." + extension;
 
-            fs.renameSync(file.path, path);
+                console.log("Renombrando archivo a:", pathCompleto);
+                fs.renameSync(file.path, pathCompleto);
+
+                // Agrego el path al objeto a actualizar
+                datosActualizar.path = pathPublico;
+            } else {
+                console.log("No se subió un archivo nuevo.");
+            }
 
             await ProductoORM.update(
+                datosActualizar, // Actualizo solo los campos definidos ???
                 {
-                    marca: obj_producto.marca,
-                    precio: obj_producto.precio,
-                    path: obj_producto.path
-                },
-                {
-                    where: 
-                    {
+                    where: {
                         id: obj_producto.id
                     }
                 }
