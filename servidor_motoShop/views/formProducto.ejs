@@ -1,7 +1,7 @@
  <%- include('./layout/header') %>
 
 <%
-
+    let id = un_producto === null ? "" : un_producto.id;
     let nombre = un_producto === null ? "" : un_producto.nombre;
     let descripcion = un_producto === null ? "" : un_producto.descripcion;
     let tipo = un_producto === null ? "" : un_producto.tipo;
@@ -19,6 +19,11 @@
 
             <div id="divFrm">
                 <form id="frm" enctype="multipart/form-data" class="redondeado">
+
+                    <!-- CAMPO OCULTO PARA EL ID (solo lo uso cuando estoy en modificación) -->
+                    <% if (un_producto !== null) { %>
+                        <input type="hidden" id="productoId" value="<%= id %>">
+                    <% } %>
 
                     <input type="text" name="nombre" id="nombre" placeholder="Ingrese nombre del producto" value="<%= nombre %>" required/>
 
@@ -42,8 +47,9 @@
                     <button type="submit" id="btnForm" class="MiBotonUTN">Guardar</button>
                     <br>
 
-                    <% if (un_producto !== "") { %>
-                        <img id="img_foto" src="<%= '../' + foto %>" width="200px" height="150px">
+                    <% if (un_producto !== null && foto !== "") { %>
+                        <!-- <img id="img_foto" src="<%= '../' + foto %>" width="200px" height="150px"> -->
+                         <img id="img_foto" src="<%= foto %>" width="200px" height="150px">
                     <% } %>
                 </form>
             </div>
