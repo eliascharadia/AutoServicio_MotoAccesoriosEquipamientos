@@ -7,10 +7,14 @@ const path = require("path");
 
 class Producto {
 
-
     static async obtenerTodos() { 
 
         return await ProductoORM.findAll();
+    }
+
+    static async obtenerTodosActivos() { 
+
+        return await ProductoORM.findAll({where: {activo: 1}});
     }
 
     static async agregar(obj_producto, file) {
@@ -18,11 +22,6 @@ class Producto {
         let rta = true;
 
         try {
-            // let extension = mime.extension(file.mimetype);
-            // let path = file.destination + obj_producto.codigo + "." + extension;
-            // obj_producto.path = path.split("public/")[1];
-            // fs.renameSync(file.path, path);
-
             console.log("Iniciando agregar producto...");
 
             // Creo el producto para obtener el ID
@@ -70,7 +69,7 @@ class Producto {
         try {
 
             let extension = mime.extension(file.mimetype);
-            let path = file.destination + obj_producto.codigo + "." + extension;
+            let path = file.destination + obj_producto.id + "." + extension;
 
             obj_producto.path = path.split("public/")[1];
 
@@ -85,7 +84,7 @@ class Producto {
                 {
                     where: 
                     {
-                        codigo: obj_producto.codigo
+                        id: obj_producto.id
                     }
                 }
             );
@@ -104,18 +103,20 @@ class Producto {
 
         try {
 
-            const producto_delete = await Producto.obtenerUno(obj_producto.codigo);
+            const producto_delete = await Producto.obtenerUno(obj_producto.id);
 
             if (producto_delete){
-                await ProductoORM.destroy({
-                    where:{
-                        codigo: obj_producto.codigo
-                    }
-                });
+                await ProductoORM.update(
+                    {activo: 0, stock: 0},
+                     {
+                        where:{id: obj_producto.id }
+                     }
+                );
 
-                let path_foto = "public/" + producto_delete.path;
+                console.log("Producto marcado como inactivo en la base de datos, ID:", obj_producto.id);
 
-                fs.unlinkSync(path_foto);
+                // ! capaz deberia de mover la imagen a otra carpeta de "eliminados" ???
+
             }
         
         
