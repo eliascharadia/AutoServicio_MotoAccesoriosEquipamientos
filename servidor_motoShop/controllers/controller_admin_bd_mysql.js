@@ -23,9 +23,11 @@ const getOneController = async (request, response)=>{
     const codigo = request.params.id;
     const producto = await productoModel.obtenerUno(codigo);
 
-    const scripts = [{src:"../javascripts/varios.js"},{src:"../javascripts/modificar_producto.js"}];
+    const scripts = [{src:"/javascripts/varios.js"},{src:"/javascripts/modificar_producto.js"}];
 
-    response.render("formProducto", {scripts: scripts, titulo:"Modificar producto", un_producto : producto});
+    const styles = "/stylesheets/formProducto.css";
+
+    response.render("formProducto", {scripts: scripts, titulo:"Modificar producto", estilos: styles, un_producto : producto});
 };
 
 const postController = async (request, response)=>{
@@ -73,9 +75,8 @@ const deleteController = async (request, response) => {
         response.status(estado).json(obj_resp);
     }
 };
-/*
 
-const putPhotoController = async (request, response)=>{
+const putController = async (request, response)=>{
 
     let estado = 200;
     const obj_resp = {"exito":false, "mensaje":"No se pudo modificar."};
@@ -100,6 +101,4 @@ const putPhotoController = async (request, response)=>{
     }
 };
 
-module.exports = {getController, postController, getNewPhotoController, putPhotoController, getOnePhotoController, getCarritoController};
-*/
-module.exports = {getController, getNewController, postController, getOneController, deleteController};
+module.exports = {getController, getNewController, postController, getOneController, deleteController, putController};
