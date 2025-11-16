@@ -10,13 +10,22 @@ const getController = async (request, response)=>{
     response.render("dashboard", {scripts: scripts,  titulo:"Listado de Productos",estilos: styles, prod_obj_array : productos});
 };
 
-const getNewPhotoController = async (request, response)=>{
+const getNewController = async (request, response)=>{
 
     const scripts = [{src:"/javascripts/varios.js"}, {src:"/javascripts/alta_producto.js"}];
     const styles = "/stylesheets/formProducto.css";
     const un_producto = null;
     
     response.render("formProducto", {scripts: scripts, titulo:"Agregar producto", estilos: styles, un_producto});
+};
+const getOneController = async (request, response)=>{
+
+    const codigo = request.params.id;
+    const producto = await productoModel.obtenerUno(codigo);
+
+    const scripts = [{src:"../javascripts/varios.js"},{src:"../javascripts/modificar_producto.js"}];
+
+    response.render("formProducto", {scripts: scripts, titulo:"Modificar producto", un_producto : producto});
 };
 
 const postController = async (request, response)=>{
@@ -42,26 +51,29 @@ const postController = async (request, response)=>{
     }
     finally{
         response.status(estado).json(obj_resp);
-        // console.log("entre");
     }
 }
-// #####################################################################################
-//  LOS CONTROLADORES DE ABAJO NO ESTAN SIENDO USADOS, SON PARA UN FUTURO
-// #####################################################################################
 
-/*
+const deleteController = async (request, response) => {
 
+    let estado = 200;
+    const obj_resp = { "exito": false, "mensaje": "No se pudo eliminar." };
 
-const getOnePhotoController = async (request, response)=>{
-
-    const codigo = request.params.codigo;
-    const producto = await productoModel.obtenerUno(codigo);
-
-    const scripts = [{src:"../javascripts/varios.js"},{src:"../javascripts/orm_mysql.js"}, {src:"../javascripts/modificar_producto_fotos.js"}];
-
-    response.render("formProducto", {scripts: scripts, titulo:"Modificar producto", un_producto : producto});
+    try {
+        const id = request.params.id;
+        if (await productoModel.eliminar({id: id})) {
+            estado = 201;
+            obj_resp.exito = true;
+            obj_resp.mensaje = "Producto eliminado.";
+        }
+    } catch (err) {
+        estado = 500;
+        obj_resp.mensaje += err.message;
+    } finally {
+        response.status(estado).json(obj_resp);
+    }
 };
-
+/*
 
 const putPhotoController = async (request, response)=>{
 
@@ -90,4 +102,4 @@ const putPhotoController = async (request, response)=>{
 
 module.exports = {getController, postController, getNewPhotoController, putPhotoController, getOnePhotoController, getCarritoController};
 */
-module.exports = {getController, getNewPhotoController, postController};
+module.exports = {getController, getNewController, postController, getOneController, deleteController};
