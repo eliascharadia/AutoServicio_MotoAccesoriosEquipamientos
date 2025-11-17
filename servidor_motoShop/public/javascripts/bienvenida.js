@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         guardarNombreCliente();
         let cliente = await obtenerCliente();
-        
+
         if ( ! cliente.exito ){
             cliente = await registrarCliente();
         }
@@ -107,12 +107,10 @@ async function obtenerCliente() {
 
         if (data.exito) {
             console.log("✅ Se obtuvo al cliente exitosamente.:", data);
-            return data;
         } else {
             console.error("❌ Error al obtener cliente.:", data);
         }
-
-        // return data;
+        return data;
     }catch(error){
         console.log(error.message);
     }
