@@ -66,7 +66,7 @@
                                     } %>
                     
                                     <tr>
-                                        <td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
+                                        <td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td>$<%= dato.precio %></td>
                                         <td><%= dato.tipo %></td><td><%= dato.stock %></td>
                                         <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
                                         <% if(dato.activo == true){ %>
@@ -120,7 +120,7 @@
                                     continue;
                                 } %>
                 
-                                <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td><%= dato.precio %></td>
+                                <tr><td><%= dato.id %></td><td><%= dato.nombre %></td><td><%= dato.descripcion %></td><td>$<%= dato.precio %></td>
                                     <td><%= dato.tipo %></td><td><%= dato.stock %></td>
                                     <td><img src="<%= dato.path %>" width="80px" hight="80px"></td>
                                     <% if(dato.activo == true){ %>
