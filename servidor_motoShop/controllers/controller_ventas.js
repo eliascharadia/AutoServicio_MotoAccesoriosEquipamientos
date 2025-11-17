@@ -8,6 +8,16 @@ const ExcelJS = require("exceljs");
 const EXCEL_PATH = path.join(__dirname, "../archivos/tickets/ventas.xlsx");
 
 
+/**
+ * La función `postVentaController` se encarga de crear un nuevo registro de venta
+ * y devolver una respuesta indicando si la operación fue exitosa o si ocurrió algún error.
+ * @param request - El parámetro `request` contiene la información de la solicitud HTTP que llega al servidor.
+ * Incluye datos enviados en el cuerpo, encabezados, parámetros y cualquier otro detalle necesario para procesar la petición.
+ * @param response - El parámetro `response` se utiliza para enviar una respuesta al cliente que hizo la solicitud.
+ * En este caso, la respuesta incluirá un código de estado y un objeto JSON con información sobre
+ * si la venta se agregó correctamente o si hubo un fallo.
+ */
+
 const postVentaController = async (request, response)=>{
     let estado = 200;
     const obj_resp = {"exito":false, "mensaje":"No se pudo agregar."};
@@ -25,7 +35,7 @@ const postVentaController = async (request, response)=>{
           estado = 201;
           obj_resp.exito = true;
           obj_resp.mensaje = "Se ha registrado la venta exitosamente.";
-          obj_resp.data = { id: nuevaVenta.id }; // ✅ devolvemos el id
+          obj_resp.data = { id: nuevaVenta.id };
         } else {
           obj_resp.mensaje = "No se pudo crear la venta.";
         }
@@ -39,6 +49,17 @@ const postVentaController = async (request, response)=>{
     }
 }
 
+/**
+ * La función `postVentaProductosController` se encarga de agregar un producto a una venta
+ * y devolver una respuesta indicando si la operación fue exitosa o si ocurrió algún error.
+ * @param request - El parámetro `request` representa la solicitud HTTP que llega al servidor.
+ * Contiene información como el cuerpo de la petición, los encabezados, los parámetros
+ * y cualquier otro dato que el cliente envía.
+ * @param response - El parámetro `response` se utiliza para enviar la respuesta al cliente.
+ * En este caso, la respuesta incluirá un código de estado y un objeto JSON
+ * con un indicador de éxito y un mensaje descriptivo.
+ */
+
 const postVentaProductosController = async (request, response)=>{
     let estado = 200;
     const obj_resp = {"exito":false, "mensaje":"No se pudo agregar."};
@@ -48,7 +69,7 @@ const postVentaProductosController = async (request, response)=>{
 
         
         const obj = request.body;
-        console.log("estoy afuera")
+  
         if(await ProductoVentaModel.agregar(obj)) {
             console.log("estoy adentro")
             estado = 201;
@@ -68,6 +89,16 @@ const postVentaProductosController = async (request, response)=>{
 
 
 
+/**
+ * La función `getUltimaVentaController` es una función asíncrona que obtiene todos los datos de ventas
+ * y devuelve la última venta junto con un mensaje de éxito, o un mensaje de error si algo salió mal.
+ * @param request - El parámetro `request` contiene la información de la solicitud HTTP enviada al servidor,
+ * como encabezados, cuerpo, parámetros y otros datos relevantes necesarios para procesar la petición.
+ * @param response - El parámetro `response` se utiliza para enviar la respuesta al cliente.
+ * En este caso, la respuesta incluirá un código de estado y un objeto JSON con información sobre
+ * si la operación fue exitosa o fallida, junto con cualquier dato adicional necesario.
+ */
+
 const getUltimaVentaController = async (request, response) =>{
     let estado = 200;
     const obj_resp = {"exito":false, "mensaje":"No se pudo obtener."};
@@ -86,6 +117,17 @@ const getUltimaVentaController = async (request, response) =>{
     }
 }
 
+/**
+ * La función `getVentaController` es una función asíncrona que renderiza una vista para la página de ventas de tickets,
+ * incluyendo los scripts y estilos necesarios.
+ * @param request - El parámetro `request` contiene información sobre la solicitud HTTP realizada,
+ * como el método, los encabezados, los datos enviados en el cuerpo, y también los parámetros en la URL o datos de formularios.
+ * En una aplicación de Express, este objeto se usa para entender y manejar la petición del cliente.
+ * @param response - El parámetro `response` se utiliza para enviar la respuesta al cliente.
+ * En este caso, la función renderiza la vista llamada "ventasticket" y le pasa datos como los scripts,
+ * estilos y el título para su uso en la plantilla.
+ */
+
 const getVentaController = async (request, response) =>{
 
     
@@ -102,6 +144,16 @@ const getVentaController = async (request, response) =>{
 
 
 
+
+/**
+ * La función `getVentaConProductosController` obtiene una venta junto con sus productos asociados según el ID proporcionado
+ * y envía una respuesta con el resultado.
+ * @param req - El parámetro `req` representa la solicitud HTTP realizada al servidor.
+ * Contiene información como los parámetros, encabezados, el cuerpo de la petición y más.
+ * En esta función, se usa `req.params` para extraer el ID necesario.
+ * @param res - El parámetro `res` es el objeto de respuesta que se utiliza para enviar datos al cliente.
+ * Permite establecer el código de estado HTTP y devolver información en el cuerpo de la respuesta.
+ */
 
 const getVentaConProductosController = async (req, res) => {
   let estado = 200;
@@ -129,6 +181,18 @@ const getVentaConProductosController = async (req, res) => {
   }
 
 };
+
+/**
+ * La función `getTicketVentaController` genera un ticket en formato PDF para una venta, incluyendo
+ * los datos del cliente y los productos. Luego lo guarda y actualiza un archivo de Excel con la información de la venta.
+ * @param req - El parámetro `req` representa el objeto de solicitud HTTP que activó este controlador.
+ * Incluye datos como encabezados, parámetros, cuerpo de la petición, consultas y más.
+ * @param res - El parámetro `res` es el objeto de respuesta usado para enviar información al cliente.
+ * Sirve para devolver datos, archivos o códigos de estado. En este caso, se usa para enviar el PDF generado.
+ * @returns La función genera el PDF de la venta, lo guarda localmente y actualiza un archivo de Excel con los detalles.
+ * Si todo sale bien, devuelve el PDF al cliente para su descarga. Si ocurre un error, lo registra
+ * y devuelve un estado 500 con un mensaje de error.
+ */
 
 const getTicketVentaController = async (req, res) => {
   try {

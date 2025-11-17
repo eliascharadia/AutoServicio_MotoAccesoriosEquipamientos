@@ -6,12 +6,69 @@
 }
 
 
+/* =========================
+   VARIABLES DE COLOR
+   ========================= */
+:root {
+  --color-bg: #121b2f;
+  --color-bg-secondary: #1d293d;
+  --color-text: #F7F7F2;
+  --color-accent: #f54900;
+  --color-accent-hover: #9e3001;
+  --color-border: rgba(255, 255, 255, 0.4);
+  --color-footer-bg: #111827;
+  --color-footer-text: #a1a1aa;
+}
+
+/* =========================
+   TEMA OSCURO
+   ========================= */
+body[data-theme="dark"] {
+  --color-bg:linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
+  --color-bg-secondary: #1d293d;
+  --color-text: #F7F7F2;
+
+  --color-accent: #f54900;
+  --color-accent-hover: #9e3001;
+
+  --color-border: rgba(255, 255, 255, 0.4);
+
+  --color-footer-bg: #111827;
+  --color-footer-text: #a1a1aa;
+}
+
+/* =========================
+   TEMA CLARO
+   ========================= */
+body[data-theme="light"] {
+  /* Fondo general */
+  --color-bg: linear-gradient(135deg, #f0f4ff 0%, #d8e1f5 100%);
+
+  /* Contenedores */
+  --color-bg-secondary: #ffffff;
+  
+  /* Texto */
+  --color-text: #1a1a1a;
+
+  /* Color acento (similar saturación pero versión clara) */
+  --color-accent: #ff6a00;
+  --color-accent-hover: #d45500;
+
+  /* Bordes */
+  --color-border: rgba(0, 0, 0, 0.25);
+
+  /* Footer */
+  --color-footer-bg: #e5e7eb;
+  --color-footer-text: #374151;
+}
+
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: linear-gradient(135deg, #121b2f 0%, #1c283c 100%);
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 main{
@@ -22,97 +79,68 @@ main{
     box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.3);
     max-width: 70vh;
     border-radius: 15px;
+    background-color: var(--color-bg-secondary);
 }
 
 h1{
-  color: #F7F7F2;
+  color: var(--color-text);
   border-radius: 10px;
   padding: 10px;
 }
 
 .formulario{
-    background-color: #1d293d;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
 }
 
-#continuarCliente{
-  background-color: #f54900; /* naranja fuerte */
-  border-color: #f54900;
-  color: #F7F7F2;
+#continuarCliente {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 #ingresarAdmin{
-    border-color: #f54900;
-    color: #f54900;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
-#continuarCliente:hover, #ingresarAdmin:hover  {
-  background-color: #9e3001;
-  border-color: #9e3001;
-  color: #F7F7F2;
+#continuarCliente:hover,
+#ingresarAdmin:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-text);
 }
 
 .form-control:focus {
-  border-color: #ff6600 !important; /* naranja */
+  border-color: var(--color-accent) !important;
   box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25) !important;
 }
 
-
 .transparent-input {
   background-color: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.4); /* borde blanco semitransparente */
-  color: white;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
 .transparent-input:focus {
   background-color: transparent !important;
-  border-color: #ff6600; /* cambia a naranja al enfocar */
+  border-color: var(--color-accent);
   box-shadow: 0 0 5px rgba(255, 102, 0, 0.4);
-  color: white;
+  color: var(--color-text);
 }
 
 .form-floating label {
   color: rgba(255, 255, 255, 0.7);
 }
 
-
-
-.logo-contenedor {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .logo {
-    width: 40px;
-    height: 40px;
-    background-color: #fff;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: #6a11cb;
-}
-
-.app-nombre {
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-
-
-
-
-
-.estudiantes {
-    margin-top: 2rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
+  background-color: #fff;
+  color: #6a11cb;
 }
 
 footer {
-  background-color: #111827;
-  color: #a1a1aa;
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
   text-align: center;
   padding: 15px 0;
   font-size: 0.9rem;
