@@ -3,8 +3,13 @@
 <h1><%= titulo %></h1>
 
 <form method="post" action="/admin/registro">
-    <input type="text" name="email" placeholder="Email">
-    <input type="password" name="password" placeholder="Clave">
+    <input type="email" name="email" placeholder="Email" required 
+           pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+           title="Ingrese un email válido">
+
+    <input type="password" name="password" placeholder="Clave" 
+            minlength="3" required 
+            title="La clave debe tener al menos 3 caracteres">
     <button type="submit" >Registrar</button>
 </form>
 
