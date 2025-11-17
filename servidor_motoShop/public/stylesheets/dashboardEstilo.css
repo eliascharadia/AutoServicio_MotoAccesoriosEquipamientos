@@ -5,7 +5,7 @@
     --success-color: #198754;
     --danger-color: #dc3545;
     --warning-color: #ffc107;
-    --info-color: #0dcaf0;
+    --info-color: #f54900;
     --dark-color: #212529;
     --light-color: #f8f9fa;
     --border-radius: 8px;
@@ -22,7 +22,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: linear-gradient(135deg, #1b2f4d 0%, #c3cfe2 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -88,6 +88,12 @@ body {
     padding: 2rem 1rem;
 }
 
+p{
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
 /* Estilos de la tabla */
 
 #producto-inactivo {
@@ -148,7 +154,7 @@ h2::after {
 }
 
 .tabla-scroll {
-  max-height: 400px;
+  max-height: 580px;
   overflow-y: auto;
   border: 1px solid #ccc;
 }
@@ -238,10 +244,12 @@ h2::after {
 }
 
 #btnAgregarProducto {
+    background: linear-gradient(135deg, #f54900 0%, #feb47b 100%);
     font-size: 1.1rem;
     padding: 0.75rem 2rem;
     margin: 2rem 0;
     animation: pulse 2s infinite;
+    
 }
 
 @keyframes pulse {
@@ -268,7 +276,7 @@ h2::after {
 
 /* Footer */
 footer {
-    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    background-color: #111827;
     color: white;
     text-align: center;
     padding: 2rem 1rem;
