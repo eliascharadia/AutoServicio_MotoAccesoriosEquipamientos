@@ -14,6 +14,28 @@ async function modificarProducto(e) {
     let stock = parseInt(document.getElementById("stock").value);
     let foto = document.getElementById("foto");
 
+    const confirmacion = await Swal.fire({
+        title: '¿Estás seguro de modificar el producto?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, modificar producto',
+        cancelButtonText: 'Cancelar',
+        width: '600px'
+    });
+
+    if (!confirmacion.isConfirmed) {
+        await Swal.fire({
+            title: 'Modificación cancelada',
+            text: 'Los cambios no se guardaron',
+            icon: 'info',
+            timer: 2000,
+            showConfirmButton: false
+        });
+        return;
+    }
+
     let obj_producto = {
         "id": parseInt(id),
         "nombre": nombre,
@@ -22,6 +44,7 @@ async function modificarProducto(e) {
         "tipo": tipo,
         "stock": stock
     };
+    
     let formData = new FormData();
     formData.append("obj_producto", JSON.stringify(obj_producto));
 
@@ -39,11 +62,43 @@ async function modificarProducto(e) {
     };
 
     try {
+        Swal.fire({
+            title: 'Modificando producto...',
+            text: 'Por favor espere',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
         let res = await manejadorFetch("/admin/dashboard",  opciones);
-        let resCadena = await res.text();
+        let resCadena = await res.json();
+
+        Swal.close(); // Cierro el Swal de carga
+        
         console.log("Modificar: ", resCadena);
 
-        window.location.href = "/admin/dashboard";
+        if (resCadena.exito) {
+            await Swal.fire({
+                title: '¡Modificado!',
+                text: 'Producto modificado exitosamente',
+                icon: 'success',
+                confirmButtonText: 'Aceptar',
+                timer: 2000,
+                timerProgressBar: true
+            });
+
+            window.location.href = "/admin/dashboard";
+        } else {
+            await Swal.fire({
+                title: 'Error',
+                text: resultado.mensaje || 'Error al modificar el producto',
+                icon: 'error',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+
+        
     } catch (err) {
         fail(err);
     }
