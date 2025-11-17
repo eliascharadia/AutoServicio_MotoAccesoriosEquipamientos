@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         guardarNombreCliente();
         let cliente = await obtenerCliente();
-        console.log(cliente.exito);
+
         if ( ! cliente.exito ){
             cliente = await registrarCliente();
         }
@@ -104,7 +104,7 @@ async function obtenerCliente() {
 
         const res = await manejadorFetch(URL_API + `bienvenida/verificandoCliente`, opciones);
         const data = await res.json();
-        // console.log(JSON.stringify(data));
+
         if (data.exito) {
             console.log("✅ Se obtuvo al cliente exitosamente.:", data);
         } else {
