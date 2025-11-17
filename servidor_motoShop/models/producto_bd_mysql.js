@@ -120,7 +120,7 @@ class Producto {
 
             if (producto_delete){
                 await ProductoORM.update(
-                    {activo: 0, stock: 0},
+                    {activo: 0},
                      {
                         where:{id: obj_producto.id }
                      }
@@ -153,7 +153,7 @@ class Producto {
         try {
             if (obj) {
                 await ProductoORM.update(
-                    {activo: 1, stock: 1}, // Al activar, también pongo el stock seteado en 1
+                    {activo: 1},
                     {
                         where:{id: obj_producto.id }
                     }
