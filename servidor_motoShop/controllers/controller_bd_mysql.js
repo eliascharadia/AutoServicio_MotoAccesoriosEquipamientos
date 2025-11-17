@@ -26,12 +26,6 @@ const getCarritoController = async (request, response)=>{
 
 
 
-
-// #####################################################################################
-//  LOS CONTROLADORES DE ABAJO NO ESTAN SIENDO USADOS, SON PARA UN FUTURO
-// #####################################################################################
-
-
 const getNewPhotoController = async (request, response)=>{
 
     const scripts = [{src:"../javascripts/varios.js"},{src:"../javascripts/orm_mysql.js"}, {src:"../javascripts/alta_producto_fotos.js"}];
@@ -103,4 +97,31 @@ const putPhotoController = async (request, response)=>{
     }
 };
 
-module.exports = {getController, postController, getNewPhotoController, putPhotoController, getOnePhotoController, getCarritoController};
+
+const actualizarStockController = async (req, res)=>{
+    try {
+        const { stock } = req.body; // nuevo stock
+        const id = req.params.id;
+
+        const producto = await productoModel.obtenerUno(id);
+        if (!producto) return res.status(404).json({ error: "Producto no encontrado" });
+
+        producto.stock = stock;
+        await producto.save();
+
+        res.json({ mensaje: "Stock actualizado", producto });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+
+}
+
+
+const getControlleraTodos = async (request, response)=>{
+
+    const productos = await productoModel.obtenerTodos();
+    response.json(productos);
+};
+
+module.exports = {getController, postController, getNewPhotoController, putPhotoController, getOnePhotoController, getCarritoController, actualizarStockController, getControlleraTodos};

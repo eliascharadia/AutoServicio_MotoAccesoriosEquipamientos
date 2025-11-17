@@ -282,12 +282,60 @@ async function comenzarProcesoDeVenta(){
     const carrito = obtenerCarrito();
     
     carrito.forEach(async producto => {
+        // actualizar stock
         await registrarVentaConProductos(idVenta, producto.id, producto.cantidad);
+        const productos = await obtenerProductos();
+        const producto_bd = productos.find(p => p.id === producto.id);
+        alert(JSON.stringify(producto_bd))
+        if (!producto_bd) {
+            console.error("❌ Producto no encontrado en la BD");
+            return;
+        }
+        const stockNuevo = producto_bd.stock - producto.cantidad;
+
+        if (stockNuevo < 0) {
+            console.error("❌ Stock insuficiente");
+            return;
+        }
+        await actualizarStock(producto.id, stockNuevo);
+
+        console.log(`📦 Stock actualizado de ${producto.nombre}: ${stockNuevo}`);
+
     });
 
     vaciarCarrito();
     window.location.href = 'http://localhost:3000/ventas';
 }
+
+async function actualizarStock(idProducto, nuevoStock) {
+    const opciones = {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stock: nuevoStock })
+    };
+
+    const res = await manejadorFetch(URL_API + `productos/${idProducto}`, opciones);
+    const data = await res.json();
+
+    if (!res.ok) {
+        console.error("❌ Error actualizando stock:", data);
+    } else {
+        console.log("✅ Stock actualizado:", data);
+    }
+}
+
+async function obtenerProductos(){
+     try {
+        const res = await manejadorFetch(URL_API + "productos/todos");
+
+        const productos = await res.json();
+        return productos; 
+    } catch (error) {
+        console.error("❌ Error en obtenerTodos():", error.message);
+        return [];
+    }
+}
+
 
 
 
