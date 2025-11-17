@@ -23,6 +23,14 @@ document.addEventListener('DOMContentLoaded', function() {
     cambiarTema();
 });
 
+/**
+ * La función `crearSesionCliente` envía una solicitud POST a un endpoint específico de la API
+ * para crear una sesión de cliente usando el nombre proporcionado, y maneja la respuesta según el resultado.
+ * @param nombreCliente - El parámetro `nombreCliente` representa el nombre del cliente para el cual
+ * se quiere iniciar una sesión. La función envía este nombre en el cuerpo de la petición al endpoint
+ * `bienvenida/loginCliente` para comenzar la sesión.
+ */
+
 async function crearSesionCliente(nombreCliente) {
     const obj = {
         nombreUsuario: nombreCliente
@@ -59,6 +67,13 @@ function guardarNombreCliente() {
     localStorage.setItem('cliente', JSON.stringify(obj)); 
 }
 
+/**
+ * La función `registrarCliente` envía una solicitud POST a un endpoint específico de la API
+ * para registrar a un cliente y maneja la respuesta según el resultado.
+ * @returns La función devuelve el objeto `data` si el registro del cliente se realiza correctamente.
+ * Si ocurre un error durante el proceso, se mostrará el mensaje de error en la consola.
+ */
+
 async function registrarCliente() {
     const nombreCliente = document.querySelector("#nombreCliente").value;
     const obj = {
@@ -88,6 +103,14 @@ async function registrarCliente() {
 }
 
 
+/**
+ * La función `obtenerCliente` envía una solicitud POST a un endpoint de la API
+ * para verificar la información de un cliente y registra si la operación fue exitosa o falló.
+ * @returns La función devuelve el objeto `data` obtenido de la respuesta de la API luego de verificar al cliente.
+ * Si la verificación es exitosa, mostrará un mensaje de éxito junto con los datos.
+ * Si ocurre un error, mostrará un mensaje de error con la información recibida.
+ */
+
 async function obtenerCliente() {
     const nombreCliente = document.querySelector("#nombreCliente").value;
     const obj = {
@@ -114,23 +137,4 @@ async function obtenerCliente() {
     }catch(error){
         console.log(error.message);
     }
-}
-
-
-
-function cambiarTema(){
-    const botonTema = document.getElementById("alternarTema");
-
-    // Ver si hay un tema guardado en localStorage
-    const temaGuardado = localStorage.getItem("tema");
-    if (temaGuardado === "oscuro") {
-        document.body.classList.add("dark-mode");
-    }
-
-    // Alternar tema al hacer clic
-    botonTema.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
-        const esOscuro = document.body.classList.contains("dark-mode");
-        localStorage.setItem("tema", esOscuro ? "oscuro" : "claro");
-    });
 }
