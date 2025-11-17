@@ -281,12 +281,12 @@ async function comenzarProcesoDeVenta(){
     
     const carrito = obtenerCarrito();
     
-    carrito.forEach(async producto => {
+    for (const producto of carrito) {
         // actualizar stock
         await registrarVentaConProductos(idVenta, producto.id, producto.cantidad);
         const productos = await obtenerProductos();
         const producto_bd = productos.find(p => p.id === producto.id);
-        alert(JSON.stringify(producto_bd))
+
         if (!producto_bd) {
             console.error("❌ Producto no encontrado en la BD");
             return;
@@ -301,7 +301,7 @@ async function comenzarProcesoDeVenta(){
 
         console.log(`📦 Stock actualizado de ${producto.nombre}: ${stockNuevo}`);
 
-    });
+    };
 
     vaciarCarrito();
     window.location.href = 'http://localhost:3000/ventas';
